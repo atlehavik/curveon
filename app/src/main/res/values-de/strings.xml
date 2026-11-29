@@ -439,6 +439,11 @@
     <string name="fuel_go_to">Zu %1$s fahren?</string>
     <string name="fuel_go_to_body">%1$s voraus auf der Route. Wird als Stopp hinzugefügt.</string>
     <string name="yes">Ja</string>
+    <string name="no">Nein</string>
+    <string name="nav_remove_stop_ask">%1$s entfernen?</string>
+    <string name="nav_add_stop_ask">%1$s als Stopp hinzufügen?</string>
+    <string name="nav_change_route_ask">Aktive Route ändern?</string>
+    <string name="nav_change_route_body">Dadurch wird deine laufende Route angepasst.</string>
     <string name="remove_stop">Stopp entfernen</string>
     <string name="nav_route">Route</string>
     <string name="add_stop">Stopp hinzufügen</string>

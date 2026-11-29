@@ -425,6 +425,11 @@
     <string name="fuel_go_to">Naar %1$s?</string>
     <string name="fuel_go_to_body">%1$s verderop langs de route. Wordt toegevoegd als stop.</string>
     <string name="yes">Ja</string>
+    <string name="no">Nee</string>
+    <string name="nav_remove_stop_ask">%1$s verwijderen?</string>
+    <string name="nav_add_stop_ask">%1$s als stop toevoegen?</string>
+    <string name="nav_change_route_ask">Actieve route wijzigen?</string>
+    <string name="nav_change_route_body">Dit past de route aan waarop je navigeert.</string>
     <string name="remove_stop">Stop verwijderen</string>
     <string name="nav_route">Route</string>
     <string name="add_stop">Stop toevoegen</string>

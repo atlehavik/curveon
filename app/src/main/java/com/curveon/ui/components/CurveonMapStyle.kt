@@ -117,10 +117,11 @@ internal fun raisePlaceNames(s: Style) {
         if (s.removeLayer(l)) s.addLayer(l)
     }
 }
-internal fun addOverlayLayers(s: Style, dark: Boolean) {
+internal fun addOverlayLayers(s: Style, dark: Boolean, density: Float) {
     addSurfaceLayers(s, dark)
     s.addImage(ARROW_IMAGE, arrowBitmap(), true)
-    s.addImage(ROUTE_ARROW_IMAGE, routeArrowBitmap(), true)
+    s.addImage(ROUTE_ARROW_IMAGE, routeArrowBitmap(density), true)
+    s.addImage(ROUTE_SECONDARY_ARROW_IMAGE, routeSecondaryArrowBitmap(density), true)
     addGpxLayers(s, dark)
     addRouteLayers(s, dark)
     addSurfaceOverLayers(s, dark)
@@ -188,8 +189,11 @@ private fun routeWidth(z10: Float, z14: Float, z17: Float) = lineWidth(
 private fun addRouteLayers(s: Style, dark: Boolean) {
     s.addSource(GeoJsonSource(ALT))
     s.addSource(GeoJsonSource(ROUTE))
+    s.addSource(GeoJsonSource(ROUTE_ARROWS))
     s.addSource(GeoJsonSource(MARKERS))
     s.addSource(GeoJsonSource(APPROACH))
+    val primaryTwoWay = E.eq(E.get("role"), E.literal(ROLE_PRIMARY))
+    val arrowColor = if (dark) "#04131A" else "#FFFFFF"
     s.addLayer(
         LineLayer("$APPROACH-line", APPROACH).withProperties(
             lineColor(if (dark) "#00E5FF" else "#0091EA"), lineWidth(4f), lineOpacity(0.85f),
@@ -208,6 +212,13 @@ private fun addRouteLayers(s: Style, dark: Boolean) {
             lineCap(Property.LINE_CAP_ROUND), lineJoin(Property.LINE_JOIN_ROUND)
         )
     )
+    // Where the route uses the same road both ways: widen into a two-lane ribbon (drawn once, on the primary pass).
+    s.addLayer(
+        LineLayer("$ROUTE-two-way-casing", ROUTE_ARROWS).withProperties(
+            lineColor(if (dark) "#00363D" else "#FFFFFF"), routeWidth(13f, 21f, 30f),
+            lineCap(Property.LINE_CAP_ROUND), lineJoin(Property.LINE_JOIN_ROUND)
+        ).withFilter(primaryTwoWay)
+    )
     s.addSource(GeoJsonSource(ROUTE_SURFACE))
     s.addLayer(
         LineLayer("$ROUTE-line", ROUTE).withProperties(
@@ -216,13 +227,30 @@ private fun addRouteLayers(s: Style, dark: Boolean) {
         )
     )
     s.addLayer(
+        LineLayer("$ROUTE-two-way-line", ROUTE_ARROWS).withProperties(
+            lineColor(if (dark) "#00E5FF" else "#0091EA"), routeWidth(9.5f, 16f, 24f),
+            lineCap(Property.LINE_CAP_ROUND), lineJoin(Property.LINE_JOIN_ROUND)
+        ).withFilter(primaryTwoWay)
+    )
+    fun surfaceW(one: Float, two: Float) = E.switchCase(E.get("both"), E.literal(two), E.literal(one))
+    s.addLayer(
         LineLayer("$ROUTE_SURFACE-line", ROUTE_SURFACE).withProperties(
             lineColor(org.maplibre.android.style.expressions.Expression.match(
                 org.maplibre.android.style.expressions.Expression.get("kind"),
                 org.maplibre.android.style.expressions.Expression.literal(GRAVEL_COLOR),
                 org.maplibre.android.style.expressions.Expression.stop(SURFACE_TRACK, TRACK_COLOR))),
-            routeWidth(6.5f, 11f, 17f), lineCap(Property.LINE_CAP_BUTT), lineJoin(Property.LINE_JOIN_ROUND)
+            lineWidth(E.interpolate(E.linear(), E.zoom(),
+                E.stop(10, surfaceW(6.5f, 9.5f)), E.stop(14, surfaceW(11f, 16f)), E.stop(17, surfaceW(17f, 24f)))),
+            lineCap(Property.LINE_CAP_BUTT), lineJoin(Property.LINE_JOIN_ROUND)
         )
+    )
+    // Dashed lane divider down the middle of two-way stretches, marking that the route runs both ways on the same road.
+    s.addLayer(
+        LineLayer("$ROUTE-two-way-divider", ROUTE_ARROWS).withProperties(
+            lineColor(arrowColor), lineOpacity(if (dark) 0.55f else 0.65f),
+            routeWidth(0.9f, 1.4f, 2.0f), lineDasharray(arrayOf(2.4f, 2.4f)),
+            lineCap(Property.LINE_CAP_BUTT), lineJoin(Property.LINE_JOIN_ROUND)
+        ).withFilter(primaryTwoWay).also { it.minZoom = 11f }
     )
     // A track shown that the route runs along: a thin stripe in its colour inside the route line, with a thin edge so it
     // shows also when the track has the route's own colour.
@@ -239,33 +267,49 @@ private fun addRouteLayers(s: Style, dark: Boolean) {
             lineCap(Property.LINE_CAP_ROUND), lineJoin(Property.LINE_JOIN_ROUND)
         )
     )
-    addRouteArrowLayer(s, dark)
+    addRouteArrowLayers(s, dark, arrowColor)
 }
 
 /**
- * Which way the route goes: small see-through chevrons inside the line, far apart, sized with the line. Where the
- * route is ridden both ways (out to a turning place and back) they sit in two rows like lanes, each way on its own
- * right-hand side: the row on the rider's side points on, the other one back.
+ * Which way the route goes: bold, high-contrast filled chevrons inside the line, elongated so they stay readable even
+ * at 55–60° 3D tilt and in dark mode. Where the route uses the same road both ways, the widened line splits into two
+ * lanes around a dashed centreline: the active/first direction gets the bold filled arrows on its right-hand lane,
+ * while the opposite pass gets smaller, subtler open chevrons on the other lane.
  */
-private fun addRouteArrowLayer(s: Style, dark: Boolean) {
-    s.addSource(GeoJsonSource(ROUTE_ARROWS))
+private fun addRouteArrowLayers(s: Style, dark: Boolean, arrowColor: String) {
     val both = E.get("both")
-    // Chevron about 0.75 of the line's width (0.5 in a lane); the bitmap's chevron with its stroke is 36 px high, which
-    // is 18 dp (the bitmap is taken at the screen's density, as the line's width is in dp).
-    fun size(lineW: Float) = E.switchCase(both, E.literal(0.5f * lineW / 18f), E.literal(0.75f * lineW / 18f))
+    // Both bitmaps span 20 dp across the line inside a 32×32 dp logical canvas.
+    // Single-way: 0.80 of normal lineW (7.6, 8.75, 11, 17 at z11, 12, 14, 17).
+    // Two-way primary: 0.44 of wideLineW (11.1, 12.75, 16, 24) offset +0.275*wideLineW (12.5 icon-dp) to its right.
+    // Two-way secondary: 0.33 of wideLineW offset +0.272*wideLineW (16.5 icon-dp) to its own right (left of primary).
+    fun primarySize(lineW: Float, wideW: Float) =
+        E.switchCase(both, E.literal(0.44f * wideW / 20f), E.literal(0.80f * lineW / 20f))
+    fun secondarySize(wideW: Float) = E.literal(0.33f * wideW / 20f)
     s.addLayer(
-        org.maplibre.android.style.layers.SymbolLayer("$ROUTE-arrows", ROUTE_ARROWS).withProperties(
-            symbolPlacement(Property.SYMBOL_PLACEMENT_LINE), symbolSpacing(150f),
-            iconImage(ROUTE_ARROW_IMAGE),
-            // The route line's widths at zoom 12, 14 and 17 (routeWidth).
-            iconSize(E.interpolate(E.linear(), E.zoom(), E.stop(12, size(8.75f)), E.stop(14, size(11f)), E.stop(17, size(17f)))),
-            // A quarter of the line's width to the right of the way the chevron points (in the icon's dp, scaled with its
-            // size; along a line, positive y is to the right).
-            iconOffset(E.switchCase(both, E.literal(arrayOf(0f, 9f)), E.literal(arrayOf(0f, 0f)))),
-            iconColor(if (dark) "#00363D" else "#FFFFFF"), iconOpacity(if (dark) 0.65f else 0.8f),
+        org.maplibre.android.style.layers.SymbolLayer("$ROUTE-arrows-secondary", ROUTE_ARROWS).withProperties(
+            symbolPlacement(Property.SYMBOL_PLACEMENT_LINE), symbolSpacing(115f),
+            iconImage(ROUTE_SECONDARY_ARROW_IMAGE),
+            iconSize(E.interpolate(E.linear(), E.zoom(),
+                E.stop(11, secondarySize(11.1f)), E.stop(12, secondarySize(12.75f)),
+                E.stop(14, secondarySize(16f)), E.stop(17, secondarySize(24f)))),
+            iconOffset(arrayOf(0f, 16.5f)),
+            iconColor(arrowColor), iconOpacity(if (dark) 0.55f else 0.58f),
             iconAllowOverlap(true), iconIgnorePlacement(true),
             iconRotationAlignment(Property.ICON_ROTATION_ALIGNMENT_MAP), iconPitchAlignment(Property.ICON_PITCH_ALIGNMENT_MAP)
-        ).also { it.minZoom = 12f }
+        ).withFilter(E.eq(E.get("role"), E.literal(ROLE_SECONDARY))).also { it.minZoom = 11f }
+    )
+    s.addLayer(
+        org.maplibre.android.style.layers.SymbolLayer("$ROUTE-arrows", ROUTE_ARROWS).withProperties(
+            symbolPlacement(Property.SYMBOL_PLACEMENT_LINE), symbolSpacing(80f),
+            iconImage(ROUTE_ARROW_IMAGE),
+            iconSize(E.interpolate(E.linear(), E.zoom(),
+                E.stop(11, primarySize(7.6f, 11.1f)), E.stop(12, primarySize(8.75f, 12.75f)),
+                E.stop(14, primarySize(11f, 16f)), E.stop(17, primarySize(17f, 24f)))),
+            iconOffset(E.switchCase(both, E.literal(arrayOf(0f, 12.5f)), E.literal(arrayOf(0f, 0f)))),
+            iconColor(arrowColor), iconOpacity(0.96f),
+            iconAllowOverlap(true), iconIgnorePlacement(true),
+            iconRotationAlignment(Property.ICON_ROTATION_ALIGNMENT_MAP), iconPitchAlignment(Property.ICON_PITCH_ALIGNMENT_MAP)
+        ).withFilter(E.neq(E.get("role"), E.literal(ROLE_SECONDARY))).also { it.minZoom = 11f }
     )
 }
 

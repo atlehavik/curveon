@@ -446,6 +446,11 @@
     <string name="fuel_go_to">¿Ir a %1$s?</string>
     <string name="fuel_go_to_body">%1$s más adelante en la ruta. Se añadirá como parada.</string>
     <string name="yes">Sí</string>
+    <string name="no">No</string>
+    <string name="nav_remove_stop_ask">¿Quitar %1$s?</string>
+    <string name="nav_add_stop_ask">¿Añadir %1$s como parada?</string>
+    <string name="nav_change_route_ask">¿Cambiar la ruta activa?</string>
+    <string name="nav_change_route_body">Esto actualizará la ruta que estás siguiendo.</string>
     <string name="remove_stop">Quitar parada</string>
     <string name="nav_route">Ruta</string>
     <string name="add_stop">Añadir parada</string>

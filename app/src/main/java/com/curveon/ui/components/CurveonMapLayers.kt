@@ -22,14 +22,15 @@ import org.maplibre.geojson.Point
 internal fun CurveonMapState.MapStyleLoader(dark: Boolean, mapVersion: Int, roadShade: Pair<String, String>) {
     val context = LocalContext.current
     val poiBadges = rememberPoiBadges()
-    val signImages = remember { roadSignImages(context.resources.displayMetrics.density) }
+    val density = context.resources.displayMetrics.density
+    val signImages = remember { roadSignImages(density) }
     LaunchedEffect(map, dark, mapVersion, roadShade) {
         val m = map ?: return@LaunchedEffect
         val json = offlineMaps.styleJson(if (dark) "dark" else "light", roadShade.first, roadShade.second)
         style = null
         m.setStyle(Style.Builder().fromJson(json)) { s ->
             if (mapView.isDestroyed || !s.isFullyLoaded) return@setStyle
-            addOverlayLayers(s, dark)
+            addOverlayLayers(s, dark, density)
             poiBadges.forEach { (name, bmp) -> s.addImage(name, bmp) }
             signImages.forEach { (name, bmp) -> s.addImage(name, bmp) }
             style = s
@@ -39,7 +40,12 @@ internal fun CurveonMapState.MapStyleLoader(dark: Boolean, mapVersion: Int, road
 
 /** The route being ridden, or the trips previewed, with their gravel and tracks over them. */
 @Composable
-internal fun CurveonMapState.RouteLines(routePoints: List<GeoPoint>, previewRoutes: List<MapRoute>, routeSurfaces: List<Int>?) {
+internal fun CurveonMapState.RouteLines(
+    routePoints: List<GeoPoint>,
+    previewRoutes: List<MapRoute>,
+    routeSurfaces: List<Int>?,
+    routeProgressMeters: Double = 0.0,
+) {
     val previewRoutesState = rememberUpdatedState(previewRoutes)
     // Active route line
     // The line is the asphalt blue; gravel and tracks lie solid over it (the route surface layer).
@@ -70,21 +76,33 @@ internal fun CurveonMapState.RouteLines(routePoints: List<GeoPoint>, previewRout
         s.getSourceAs<GeoJsonSource>(ROUTE)?.setGeoJson(line)
     }
 
-    // Which way the line goes: of the selected preview, else of the route being ridden.
-    LaunchedEffect(style, previewRoutes, routePoints) {
+    // Which way the line goes: analysed once per route off the main thread; as the rider progresses, only the primary
+    // pass flips (zero work on ordinary GPS fixes).
+    val shownPoints = remember(previewRoutes, routePoints) {
+        if (previewRoutes.isNotEmpty()) previewRoutes.firstOrNull { it.selected }?.points.orEmpty() else routePoints
+    }
+    var arrowAnalysis by remember { mutableStateOf(RouteArrowAnalysis.EMPTY) }
+    LaunchedEffect(shownPoints) {
+        arrowAnalysis = withContext(Dispatchers.Default) { analyzeRouteArrows(shownPoints) }
+    }
+    val inPreview = previewRoutes.isNotEmpty()
+    val primaryRuns = remember(arrowAnalysis, routeProgressMeters, inPreview) {
+        arrowAnalysis.primaryRunIds(if (inPreview) 0.0 else routeProgressMeters)
+    }
+    LaunchedEffect(style, arrowAnalysis, primaryRuns) {
         val s = style ?: return@LaunchedEffect
-        val pts = if (previewRoutes.isNotEmpty()) previewRoutes.firstOrNull { it.selected }?.points.orEmpty() else routePoints
-        val arrows = withContext(Dispatchers.Default) { routeArrowFeatures(pts) }
+        val arrows = withContext(Dispatchers.Default) { arrowAnalysis.toFeatureCollection(primaryRuns) }
         if (style !== s || !s.isFullyLoaded) return@LaunchedEffect
         s.getSourceAs<GeoJsonSource>(ROUTE_ARROWS)?.setGeoJson(arrows)
     }
 
     // Orange gravel and purple tracks over the line: of the selected preview, else of the route being ridden.
     // Then the map's own see-through dashes over the route are not wanted.
-    LaunchedEffect(style, previewRoutes, routePoints, routeSurfaces) {
+    LaunchedEffect(style, previewRoutes, routePoints, routeSurfaces, arrowAnalysis) {
         val s = style ?: return@LaunchedEffect
         val shown = previewRoutes.firstOrNull { it.selected } ?: if (previewRoutes.isEmpty() && routeSurfaces != null && routePoints.size >= 2) MapRoute(routePoints, true, routeSurfaces) else null
-        val runs = withContext(Dispatchers.Default) { surfaceRuns(shown) }
+        val both = arrowAnalysis.both.takeIf { shown != null && it.size == shown.points.size - 1 }
+        val runs = withContext(Dispatchers.Default) { surfaceRuns(shown, both) }
         if (style !== s || !s.isFullyLoaded) return@LaunchedEffect
         s.getSourceAs<GeoJsonSource>(ROUTE_SURFACE)?.setGeoJson(runs)
         val dashes = if (previewRoutes.isEmpty() && routePoints.size >= 2) Property.NONE else Property.VISIBLE

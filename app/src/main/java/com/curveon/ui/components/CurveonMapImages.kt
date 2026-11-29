@@ -156,15 +156,52 @@ internal fun ringedAvatar(photo: android.graphics.Bitmap, color: Int, density: F
     return bmp
 }
 
-/** A thin chevron for the route line's direction arrows (pointing along +x; tinted, so drawn white). */
-internal fun routeArrowBitmap(): android.graphics.Bitmap {
-    val size = 48
+/**
+ * Bold filled chevron for the route's main direction arrows (pointing along +x; tinted via SDF, so drawn white).
+ * Sized in native px for a 32×32 dp logical canvas (chevron spans 22 dp along the road × 20 dp across it), so it
+ * stays crisp and unmistakably directional even when foreshortened at 55–60° 3D tilt.
+ */
+internal fun routeArrowBitmap(density: Float): android.graphics.Bitmap {
+    val size = (32f * density).toInt().coerceAtLeast(32)
     val bmp = android.graphics.Bitmap.createBitmap(size, size, android.graphics.Bitmap.Config.ARGB_8888)
     val p = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
-        color = android.graphics.Color.WHITE; style = android.graphics.Paint.Style.STROKE
-        strokeWidth = 8f; strokeCap = android.graphics.Paint.Cap.ROUND; strokeJoin = android.graphics.Paint.Join.ROUND
+        color = android.graphics.Color.WHITE
+        style = android.graphics.Paint.Style.FILL
+        pathEffect = android.graphics.CornerPathEffect(1.4f * density)
     }
-    android.graphics.Canvas(bmp).drawPath(android.graphics.Path().apply { moveTo(17f, 10f); lineTo(31f, 24f); lineTo(17f, 38f) }, p)
+    fun d(v: Float) = v * density
+    val path = android.graphics.Path().apply {
+        moveTo(d(28f), d(16f))
+        lineTo(d(6f), d(6f))
+        lineTo(d(13f), d(16f))
+        lineTo(d(6f), d(26f))
+        close()
+    }
+    android.graphics.Canvas(bmp).drawPath(path, p)
+    return bmp
+}
+
+/**
+ * Lighter open chevron for the opposite/inactive lane on a two-way stretch (32×32 dp logical canvas, ~20 dp across),
+ * so the return direction stays readable as a two-way marker without competing with the solid primary arrow.
+ */
+internal fun routeSecondaryArrowBitmap(density: Float): android.graphics.Bitmap {
+    val size = (32f * density).toInt().coerceAtLeast(32)
+    val bmp = android.graphics.Bitmap.createBitmap(size, size, android.graphics.Bitmap.Config.ARGB_8888)
+    val p = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
+        color = android.graphics.Color.WHITE
+        style = android.graphics.Paint.Style.STROKE
+        strokeWidth = 3.4f * density
+        strokeCap = android.graphics.Paint.Cap.ROUND
+        strokeJoin = android.graphics.Paint.Join.ROUND
+    }
+    fun d(v: Float) = v * density
+    val path = android.graphics.Path().apply {
+        moveTo(d(8f), d(7.5f))
+        lineTo(d(25f), d(16f))
+        lineTo(d(8f), d(24.5f))
+    }
+    android.graphics.Canvas(bmp).drawPath(path, p)
     return bmp
 }
 

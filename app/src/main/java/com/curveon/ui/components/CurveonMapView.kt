@@ -54,9 +54,10 @@ internal const val STOP_SIGN_IMAGE = "curveon-stop-sign"
 internal const val HINT = "curveon-track-hint"
 internal const val SKETCH = "curveon-sketch"
 internal const val ROUTE_SURFACE = "curveon-route-surface"
-/** Small chevrons along the route line showing which way it goes (two rows side by side where it is ridden both ways). */
+/** Bold chevrons along the route line showing which way it goes (two lanes around a dashed centreline where ridden both ways). */
 internal const val ROUTE_ARROWS = "curveon-route-arrows"
 internal const val ROUTE_ARROW_IMAGE = "curveon-route-arrow"
+internal const val ROUTE_SECONDARY_ARROW_IMAGE = "curveon-route-arrow-secondary"
 internal const val SKETCH_ZOOM = 9.0
 internal const val ARROW_IMAGE = "curveon-arrow"
 /** GPX waypoints turn from dots into icons from this zoom in (about 30 km across the map). */
@@ -151,6 +152,8 @@ fun CurveonMapView(
     routePoints: List<GeoPoint>,
     /** What is underfoot at each of [routePoints] (see [MapRoute]): gravel and tracks are drawn solid over the route's line. */
     routeSurfaces: List<Int>? = null,
+    /** Metres ridden along the active route so far, used to highlight the currently active pass on two-way stretches. */
+    routeProgressMeters: Double = 0.0,
     groundPreference: GroundPreference,
     currentTurnInstruction: TurnInstruction?,
     isFullScreen: Boolean,
@@ -269,7 +272,7 @@ fun CurveonMapView(
     h.MapLifecycle()
     h.MapListeners(location, onLongPress, onTap, editor, onSketch, onSketchProgress, onEditRoute, previewRoutes, onPoiClick, onGroupRiderClick, gpxPois)
     h.MapStyleLoader(dark, mapVersion, roadShade)
-    h.RouteLines(routePoints, previewRoutes, routeSurfaces)
+    h.RouteLines(routePoints, previewRoutes, routeSurfaces, routeProgressMeters)
     h.TrackLines(gpxTracks, gpxOnRoute)
     h.ViewportReports(onViewport)
     h.SignsAndPois(giveWaySigns, speedSigns, gpxPois, trackHint, useMph)

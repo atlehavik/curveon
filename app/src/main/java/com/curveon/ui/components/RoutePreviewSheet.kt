@@ -59,6 +59,8 @@ fun RoutePreviewSheet(
     preview: RoutePreview,
     /** False while changing the trip being ridden: closing just keeps riding it as it was, so nothing to ask. */
     askBeforeClosing: Boolean = true,
+    /** True while actively navigating: removing stops or applying changes to the active route requires Yes / No. */
+    confirmChanges: Boolean = false,
     onSelect: (Int) -> Unit,
     onSurface: (SurfacePreference) -> Unit,
     onToggleFerries: () -> Unit,
@@ -110,13 +112,25 @@ fun RoutePreviewSheet(
     val goal = preview.goal
     val options = goal.options
     var askDiscard by remember { mutableStateOf(false) }
+    var askApply by remember { mutableStateOf(false) }
+    val startRoute: () -> Unit = { if (confirmChanges) askApply = true else onGo() }
     /** The cross, and Back on a remote. */
     val closeSheet = { if (preview.selectedRoute != null && askBeforeClosing) askDiscard = true else onClose() }
     // Like "Pick on map": the sheet shrinks into the bar, the bar springs up, and the sheet grows back out of it.
     val scope = rememberCoroutineScope()
     var growIn by remember { mutableStateOf(false) }
+    if (askApply) ConfirmYesNoDialog(
+        title = stringResource(R.string.nav_change_route_ask),
+        body = stringResource(R.string.nav_change_route_body),
+        yesColor = ElectricCyan,
+        yesContentColor = OnCyanDark,
+        yesTag = "confirm_route_change_yes",
+        noTag = "confirm_route_change_no",
+        onYes = { askApply = false; onGo() },
+        onNo = { askApply = false }
+    )
     if (minimized) {
-        MinimizedPreview(preview, onRestore = { growIn = true; onMinimizedChange(false) }, onGo = onGo, modifier = modifier)
+        MinimizedPreview(preview, onRestore = { growIn = true; onMinimizedChange(false) }, onGo = startRoute, modifier = modifier)
         return
     }
     // 1 = open, 0 = shrunk into the bar.
@@ -296,7 +310,8 @@ fun RoutePreviewSheet(
                         onRemove = { stopMenu = null; onRemoveStop(i) },
                         onDismiss = { stopMenu = null },
                         onChangePlace = { stopMenu = null; onChangeStop(i) },
-                        onAddBefore = { stopMenu = null; onAddStopBefore(i) }
+                        onAddBefore = { stopMenu = null; onAddStopBefore(i) },
+                        confirmRemove = confirmChanges
                     )
                 }
             }
@@ -350,10 +365,10 @@ fun RoutePreviewSheet(
         }
         if (isNarrowScreen()) {
             chips(Modifier.horizontalScroll(rememberScrollState()))
-            GoButton(ready = preview.selectedRoute != null, onGo = onGo, onBack = closeSheet, modifier = Modifier.fillMaxWidth())
+            GoButton(ready = preview.selectedRoute != null, onGo = startRoute, onBack = closeSheet, modifier = Modifier.fillMaxWidth())
         } else Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             chips(Modifier.weight(1f).horizontalScroll(rememberScrollState()))
-            GoButton(ready = preview.selectedRoute != null, onGo = onGo, onBack = closeSheet)
+            GoButton(ready = preview.selectedRoute != null, onGo = startRoute, onBack = closeSheet)
         }
     }
 }
@@ -677,8 +692,11 @@ fun StopMenuDialog(
     name: String, canMoveEarlier: Boolean, canMoveLater: Boolean, onMove: (Int) -> Unit, onRemove: () -> Unit, onDismiss: () -> Unit,
     onChangePlace: (() -> Unit)? = null, onAddBefore: (() -> Unit)? = null,
     /** "Remove point" for a point the route was dragged or tapped through, the start or the destination. */
-    removeLabel: String = stringResource(R.string.preview_remove_stop)
+    removeLabel: String = stringResource(R.string.preview_remove_stop),
+    /** True while navigating: ask Yes / No before removing a stop or point. */
+    confirmRemove: Boolean = false
 ) {
+    var askRemove by remember { mutableStateOf(false) }
     androidx.compose.ui.window.Dialog(onDismissRequest = onDismiss, properties = androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false)) {
         HideSystemBars()
         Column(
@@ -690,7 +708,9 @@ fun StopMenuDialog(
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 if (canMoveEarlier) PillButton(Icons.Default.ArrowBack, stringResource(R.string.move_earlier), CockpitSurfaceVariant, TextPrimary, Modifier.weight(1f)) { onMove(-1) }
                 if (canMoveLater) PillButton(Icons.Default.ArrowForward, stringResource(R.string.move_later), CockpitSurfaceVariant, TextPrimary, Modifier.weight(1f)) { onMove(1) }
-                PillButton(Icons.Default.Close, removeLabel, WarningRed.copy(alpha = 0.25f), WarningRed, Modifier.weight(1f).testTag("stop_menu_remove"), onRemove)
+                PillButton(Icons.Default.Close, removeLabel, WarningRed.copy(alpha = 0.25f), WarningRed, Modifier.weight(1f).testTag("stop_menu_remove")) {
+                    if (confirmRemove) askRemove = true else onRemove()
+                }
             }
             if (onChangePlace != null || onAddBefore != null) Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 if (onChangePlace != null) PillButton(Icons.Default.EditLocationAlt, stringResource(R.string.change_place), CockpitSurfaceVariant, TextPrimary,
@@ -700,6 +720,14 @@ fun StopMenuDialog(
             }
         }
     }
+    if (askRemove) ConfirmYesNoDialog(
+        title = stringResource(R.string.nav_remove_stop_ask, name),
+        body = stringResource(R.string.nav_change_route_body),
+        yesTag = "remove_stop_yes",
+        noTag = "remove_stop_no",
+        onYes = { askRemove = false; onRemove() },
+        onNo = { askRemove = false }
+    )
 }
 
 /** Closing a planned trip: throw it away, save it first, or carry on with it. */

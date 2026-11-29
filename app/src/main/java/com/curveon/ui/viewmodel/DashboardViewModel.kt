@@ -779,6 +779,12 @@ class DashboardViewModel(application: Application) : AndroidViewModel(applicatio
         .map { r -> r?.points?.map { p -> if (p.highway == "track") com.curveon.ui.components.SURFACE_TRACK else if (p.unpaved) com.curveon.ui.components.SURFACE_GRAVEL else com.curveon.ui.components.SURFACE_PAVED } }
         .stateIn(viewModelScope, SharingStarted.Eagerly, null)
 
+    /** Metres ridden along the active route (0 when not navigating), so two-way stretches highlight the pass being followed. */
+    val activeRouteProgressMeters: StateFlow<Double> = navigator.state
+        .map { it.progress?.distanceAlongRoute ?: 0.0 }
+        .distinctUntilChanged()
+        .stateIn(viewModelScope, SharingStarted.Eagerly, 0.0)
+
     /** Remaining stops plus the destination, for markers on the map. */
     val routeMarkers: StateFlow<List<com.curveon.ui.components.MapPin>> = navigator.state
         .map { s ->

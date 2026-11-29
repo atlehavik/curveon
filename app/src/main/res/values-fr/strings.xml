@@ -446,6 +446,11 @@
     <string name="fuel_go_to">Aller à %1$s ?</string>
     <string name="fuel_go_to_body">%1$s plus loin sur l’itinéraire. Sera ajouté comme étape.</string>
     <string name="yes">Oui</string>
+    <string name="no">Non</string>
+    <string name="nav_remove_stop_ask">Retirer %1$s ?</string>
+    <string name="nav_add_stop_ask">Ajouter %1$s comme étape ?</string>
+    <string name="nav_change_route_ask">Modifier l’itinéraire actif ?</string>
+    <string name="nav_change_route_body">Cela mettra à jour l’itinéraire en cours.</string>
     <string name="remove_stop">Retirer l’étape</string>
     <string name="nav_route">Itinéraire</string>
     <string name="add_stop">Ajouter une étape</string>

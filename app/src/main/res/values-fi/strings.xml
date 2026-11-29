@@ -411,6 +411,11 @@
     <string name="fuel_go_to">Mennäänkö: %1$s?</string>
     <string name="fuel_go_to_body">%1$s edempänä reitillä. Lisätään pysähdykseksi.</string>
     <string name="yes">Kyllä</string>
+    <string name="no">Ei</string>
+    <string name="nav_remove_stop_ask">Poistetaanko %1$s?</string>
+    <string name="nav_add_stop_ask">Lisätäänkö %1$s pysähdykseksi?</string>
+    <string name="nav_change_route_ask">Muutetaanko aktiivista reittiä?</string>
+    <string name="nav_change_route_body">Tämä päivittää reitin, jota navigoit.</string>
     <string name="remove_stop">Poista pysähdys</string>
     <string name="nav_route">Reitti</string>
     <string name="add_stop">Lisää pysähdys</string>

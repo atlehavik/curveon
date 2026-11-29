@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -13,6 +14,7 @@ import com.curveon.data.bluetooth.TabletRoutes
 import com.curveon.data.model.GeoPoint
 import com.curveon.data.routing.NavigationGoal
 import com.curveon.ui.components.*
+import com.curveon.ui.theme.EcoGreen
 import com.curveon.ui.viewmodel.DashboardViewModel
 import kotlinx.coroutines.delay
 
@@ -175,7 +177,10 @@ private fun PlaceDialog(viewModel: DashboardViewModel, state: DashboardScreenSta
             road = state.roadInfo,
             useMph = useMph,
             tracks = state.pressedTracks?.takeIf { it.first == point }?.second.orEmpty(),
-            onAddStop = if (isNavigating || planning) ({ viewModel.addStop(point, name); state.pendingPlace = null }) else null,
+            onAddStop = if (isNavigating || planning) ({
+                if (isNavigating && !planning) state.pendingAddStop = point to name else viewModel.addStop(point, name)
+                state.pendingPlace = null
+            }) else null,
             onGoHere = {
                 if (planning) viewModel.setPreviewDestination(point, name) else viewModel.previewDestination(point, name)
                 state.pendingPlace = null
@@ -196,11 +201,24 @@ private fun PlaceDialog(viewModel: DashboardViewModel, state: DashboardScreenSta
             onDismiss = { state.pendingPlace = null }
         )
     }
+    state.pendingAddStop?.let { (point, name) ->
+        ConfirmYesNoDialog(
+            title = stringResource(R.string.nav_add_stop_ask, name),
+            body = stringResource(R.string.nav_change_route_body),
+            yesColor = EcoGreen,
+            yesContentColor = Color.Black,
+            yesTag = "add_stop_yes",
+            noTag = "add_stop_no",
+            onYes = { state.pendingAddStop = null; viewModel.addStop(point, name) },
+            onNo = { state.pendingAddStop = null }
+        )
+    }
 }
 
 /** A stop's menu, or the start's or destination's, from its handle while editing on the map. */
 @Composable
 private fun TripPointMenus(viewModel: DashboardViewModel, state: DashboardScreenState) {
+    val isNavigating by viewModel.isNavigating.collectAsStateWithLifecycle()
     val preview by viewModel.preview.collectAsStateWithLifecycle()
     val planGoal = preview?.goal as? NavigationGoal.Destination
     state.editStopMenu?.let { i ->
@@ -213,6 +231,7 @@ private fun TripPointMenus(viewModel: DashboardViewModel, state: DashboardScreen
             onMove = { d -> state.editStopMenu = null; viewModel.movePreviewStop(i, d) },
             onRemove = { state.editStopMenu = null; viewModel.removePreviewStop(i) },
             removeLabel = stringResource(if (st.via) R.string.remove_point else R.string.preview_remove_stop),
+            confirmRemove = isNavigating,
             onDismiss = { state.editStopMenu = null },
             // From the map: the search takes over (and the point goes in where asked, then back to the trip).
             onChangePlace = { state.editStopMenu = null; state.mapPick = null; state.picked = null; state.stopTarget = StopTarget.Instead(i); state.searchPurpose = SearchPurpose.STOP },
@@ -231,6 +250,7 @@ private fun TripPointMenus(viewModel: DashboardViewModel, state: DashboardScreen
             },
             onDismiss = { state.endMenu = null },
             removeLabel = stringResource(R.string.remove_point),
+            confirmRemove = isNavigating,
             onChangePlace = {
                 state.endMenu = null; state.mapPick = null; state.picked = null
                 state.searchPurpose = if (kind == HandleKind.START) SearchPurpose.START else SearchPurpose.DESTINATION

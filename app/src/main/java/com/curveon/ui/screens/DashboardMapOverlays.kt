@@ -239,18 +239,19 @@ private fun BoxScope.MapStatusAndPreview(
             modifier = Modifier.align(Alignment.Center).padding(horizontal = 12.dp).remoteSheet()
         )
     }
-    preview?.let { p -> PreviewSheetOverMap(viewModel, state, p) }
+    preview?.let { p -> PreviewSheetOverMap(viewModel, state, p, isNavigating) }
 }
 
 /** The trip being planned: its sheet at the bottom of the map. */
 @Composable
-private fun BoxScope.PreviewSheetOverMap(viewModel: DashboardViewModel, state: DashboardScreenState, p: RoutePreview) {
+private fun BoxScope.PreviewSheetOverMap(viewModel: DashboardViewModel, state: DashboardScreenState, p: RoutePreview, isNavigating: Boolean) {
     val previewWeather by viewModel.weather.preview.collectAsStateWithLifecycle()
     val sharingGroup by viewModel.phoneCompanion.groups.activeId.collectAsStateWithLifecycle()
     val scope = state.scope
     RoutePreviewSheet(
         preview = p,
         askBeforeClosing = !state.editingRoute,
+        confirmChanges = isNavigating,
         onSelect = viewModel::selectCandidate,
         onSurface = viewModel::setPreviewSurface,
         onToggleFerries = viewModel::togglePreviewAvoidFerries,

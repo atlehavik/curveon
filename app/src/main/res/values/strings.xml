@@ -442,6 +442,11 @@
     <string name="fuel_go_to">Go to %1$s?</string>
     <string name="fuel_go_to_body">%1$s ahead on the route. It will be added as a stop.</string>
     <string name="yes">Yes</string>
+    <string name="no">No</string>
+    <string name="nav_remove_stop_ask">Remove %1$s?</string>
+    <string name="nav_add_stop_ask">Add %1$s as a stop?</string>
+    <string name="nav_change_route_ask">Change active route?</string>
+    <string name="nav_change_route_body">This will update the route you are navigating.</string>
     <string name="remove_stop">Remove stop</string>
     <string name="nav_route">Route</string>
     <string name="add_stop">Add stop</string>

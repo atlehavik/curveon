@@ -439,6 +439,11 @@
     <string name="fuel_go_to">Fara á %1$s?</string>
     <string name="fuel_go_to_body">%1$s framundan á leiðinni. Bætist við sem stopp.</string>
     <string name="yes">Já</string>
+    <string name="no">Nei</string>
+    <string name="nav_remove_stop_ask">Fjarlægja %1$s?</string>
+    <string name="nav_add_stop_ask">Bæta %1$s við sem stoppi?</string>
+    <string name="nav_change_route_ask">Breyta virkri leið?</string>
+    <string name="nav_change_route_body">Þetta uppfærir leiðina sem þú ert að fylgja.</string>
     <string name="remove_stop">Fjarlægja viðkomustað</string>
     <string name="nav_route">Leið</string>
     <string name="add_stop">Bæta við stað</string>

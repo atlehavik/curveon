@@ -167,6 +167,7 @@ private fun DashboardMap(
         gpsLost = telemetryState.value.gpsLost || telemetryState.value.isDeadReckoning,
         routePoints = viewModel.activeRoutePoints.collectAsStateWithLifecycle().value,
         routeSurfaces = viewModel.activeRouteSurfaces.collectAsStateWithLifecycle().value,
+        routeProgressMeters = viewModel.activeRouteProgressMeters.collectAsStateWithLifecycle().value,
         giveWaySigns = viewModel.mapGiveWays.collectAsStateWithLifecycle().value,
         speedSigns = viewModel.mapSpeedSigns.collectAsStateWithLifecycle().value,
         useMph = telemetryState.value.useMph,

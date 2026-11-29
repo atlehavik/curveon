@@ -158,32 +158,35 @@ fun NavigationSummaryBar(
             }
         }
     }
-    if (askEnd) AlertDialog(
-        onDismissRequest = { askEnd = false },
-        containerColor = CockpitSurface,
-        title = { HideSystemBars(); Text(stringResource(R.string.nav_end_ask), color = TextPrimary, fontWeight = FontWeight.Black) },
-        text = if (summary.stops.isEmpty()) null else ({ Text(stringResource(R.string.nav_end_ask_stops), color = TextSecondary) }),
-        confirmButton = { TextButton(onClick = { askEnd = false; onStop() }, modifier = Modifier.testTag("nav_end_yes")) { Text(stringResource(R.string.nav_end), color = WarningRed) } },
-        dismissButton = { TextButton(onClick = { askEnd = false }, modifier = Modifier.testTag("nav_end_no")) { Text(stringResource(R.string.cancel)) } }
+    if (askEnd) ConfirmYesNoDialog(
+        title = stringResource(R.string.nav_end_ask),
+        body = if (summary.stops.isEmpty()) null else stringResource(R.string.nav_end_ask_stops),
+        yesTag = "nav_end_yes",
+        noTag = "nav_end_no",
+        onYes = { askEnd = false; onStop() },
+        onNo = { askEnd = false }
     )
     askRemove?.let { stop ->
-        AlertDialog(
-            onDismissRequest = { askRemove = null },
-            containerColor = CockpitSurface,
-            title = { HideSystemBars(); Text(stringResource(R.string.delete_named, stop.name), color = TextPrimary, fontWeight = FontWeight.Black) },
-            confirmButton = { TextButton(onClick = { askRemove = null; onRemoveStop(stop.index) }, modifier = Modifier.testTag("remove_stop_yes")) { Text(stringResource(R.string.delete), color = WarningRed) } },
-            dismissButton = { TextButton(onClick = { askRemove = null }) { Text(stringResource(R.string.cancel)) } }
+        ConfirmYesNoDialog(
+            title = stringResource(R.string.nav_remove_stop_ask, stop.name),
+            body = stringResource(R.string.nav_change_route_body),
+            yesTag = "remove_stop_yes",
+            noTag = "remove_stop_no",
+            onYes = { askRemove = null; onRemoveStop(stop.index) },
+            onNo = { askRemove = null }
         )
     }
     if (askFuel && fuel != null) {
         val name = fuel.name.ifEmpty { stringResource(R.string.poi_fuel) }
-        AlertDialog(
-            onDismissRequest = { askFuel = false },
-            containerColor = CockpitSurface,
-            title = { HideSystemBars(); Text(stringResource(R.string.fuel_go_to, name), color = TextPrimary, fontWeight = FontWeight.Black) },
-            text = { Text(stringResource(R.string.fuel_go_to_body, tripDistance(fuel.distanceMeters / 1000)), color = TextSecondary) },
-            confirmButton = { TextButton(onClick = { askFuel = false; onFuel() }, modifier = Modifier.testTag("fuel_go_yes")) { Text(stringResource(R.string.yes), color = EcoGreen) } },
-            dismissButton = { TextButton(onClick = { askFuel = false }) { Text(stringResource(R.string.cancel)) } }
+        ConfirmYesNoDialog(
+            title = stringResource(R.string.fuel_go_to, name),
+            body = stringResource(R.string.fuel_go_to_body, tripDistance(fuel.distanceMeters / 1000)),
+            yesColor = EcoGreen,
+            yesContentColor = Color.Black,
+            yesTag = "fuel_go_yes",
+            noTag = "fuel_go_no",
+            onYes = { askFuel = false; onFuel() },
+            onNo = { askFuel = false }
         )
     }
 }

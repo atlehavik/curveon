@@ -267,7 +267,54 @@ private fun SaveTargetRow(
     }
 }
 
-/** The active route: its stops (remove one), add a stop, save it, end navigation. */
+/**
+ * Glove-friendly Yes / No confirmation dialog for changes to an active route while navigating: bold title,
+ * optional explanation, and two large side-by-side No / Yes buttons so a stray touch never alters a trip.
+ */
+@Composable
+fun ConfirmYesNoDialog(
+    title: String,
+    body: String? = null,
+    yesColor: Color = WarningRed,
+    yesContentColor: Color = Color.White,
+    yesTag: String = "confirm_yes",
+    noTag: String = "confirm_no",
+    onYes: () -> Unit,
+    onNo: () -> Unit,
+) {
+    Dialog(onDismissRequest = onNo, properties = androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false)) {
+        HideSystemBars()
+        Column(
+            modifier = Modifier
+                .padding(horizontal = 16.dp)
+                .clip(RoundedCornerShape(20.dp))
+                .background(CockpitSurface)
+                .border(1.dp, CockpitBorder, RoundedCornerShape(20.dp))
+                .padding(20.dp)
+                .widthIn(max = 520.dp)
+                .fillMaxWidth()
+                .testTag("confirm_yes_no_dialog"),
+            verticalArrangement = Arrangement.spacedBy(14.dp)
+        ) {
+            Text(title, color = TextPrimary, fontSize = 20.sp, fontWeight = FontWeight.Black, maxLines = 3)
+            if (!body.isNullOrEmpty()) Text(body, color = TextSecondary, fontSize = 15.sp, lineHeight = 20.sp)
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                PillButton(
+                    Icons.Default.Close, stringResource(R.string.no),
+                    CockpitSurfaceVariant, TextPrimary,
+                    Modifier.weight(1f).testTag(noTag), onNo
+                )
+                PillButton(
+                    Icons.Default.Check, stringResource(R.string.yes),
+                    yesColor, yesContentColor,
+                    Modifier.weight(1f).testTag(yesTag), onYes
+                )
+            }
+        }
+    }
+}
+
+/** The active route: its stops (remove one, with Yes/No confirmation), add a stop, save it, end navigation. */
 @Composable
 fun RouteMenuDialog(
     title: String,
@@ -289,6 +336,8 @@ fun RouteMenuDialog(
     onEnd: () -> Unit,
     onDismiss: () -> Unit
 ) {
+    var askRemove by remember { mutableStateOf<Pair<Int, String>?>(null) }
+    var askEnd by remember { mutableStateOf(false) }
     Dialog(onDismissRequest = onDismiss, properties = androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false)) {
         HideSystemBars()
         Column(
@@ -311,7 +360,9 @@ fun RouteMenuDialog(
                 ) {
                     Text("${i + 1}. $name", color = NeonAmber, fontSize = 16.sp, fontWeight = FontWeight.Bold, maxLines = 1, modifier = Modifier.weight(1f))
                     if (km != null) Text(stringResource(R.string.distance_km_whole, km), color = TextSecondary, fontSize = 14.sp)
-                    if (onRemoveStop != null) IconButton(onClick = { onRemoveStop(i) }) { Icon(Icons.Default.Close, stringResource(R.string.preview_remove_stop), tint = NeonAmber) }
+                    if (onRemoveStop != null) IconButton(onClick = { askRemove = i to name }, modifier = Modifier.testTag("menu_remove_stop_$i")) {
+                        Icon(Icons.Default.Close, stringResource(R.string.preview_remove_stop), tint = NeonAmber)
+                    }
                     else Spacer(Modifier.width(10.dp))
                 }
             }
@@ -326,7 +377,7 @@ fun RouteMenuDialog(
                     onFindGroup != null -> { m -> PillButton(Icons.Default.Share, stringResource(R.string.share_trip_short), CockpitSurfaceVariant, TextSecondary, m.testTag("menu_share"), onFindGroup) }
                     else -> null
                 },
-                { m -> PillButton(Icons.Default.Close, stringResource(R.string.nav_end), WarningRed.copy(alpha = 0.25f), WarningRed, m.testTag("menu_end"), onEnd) },
+                { m -> PillButton(Icons.Default.Close, stringResource(R.string.nav_end), WarningRed.copy(alpha = 0.25f), WarningRed, m.testTag("menu_end")) { askEnd = true } },
                 onEdit?.let { edit -> { m: Modifier -> PillButton(Icons.Default.EditRoad, stringResource(R.string.route_edit), ElectricCyan.copy(alpha = 0.18f), ElectricCyan, m.testTag("menu_edit"), edit) } }
             )
             // Two to a row on a phone, so every label fits; three when there are five, so none gets squeezed.
@@ -334,6 +385,26 @@ fun RouteMenuDialog(
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) { row.forEach { it(Modifier.weight(1f)) } }
             }
         }
+    }
+    askRemove?.let { (i, name) ->
+        ConfirmYesNoDialog(
+            title = stringResource(R.string.nav_remove_stop_ask, name),
+            body = stringResource(R.string.nav_change_route_body),
+            yesTag = "remove_stop_yes",
+            noTag = "remove_stop_no",
+            onYes = { askRemove = null; onRemoveStop?.invoke(i) },
+            onNo = { askRemove = null }
+        )
+    }
+    if (askEnd) {
+        ConfirmYesNoDialog(
+            title = stringResource(R.string.nav_end_ask),
+            body = if (stops.isEmpty()) null else stringResource(R.string.nav_end_ask_stops),
+            yesTag = "nav_end_yes",
+            noTag = "nav_end_no",
+            onYes = { askEnd = false; onEnd() },
+            onNo = { askEnd = false }
+        )
     }
 }
 

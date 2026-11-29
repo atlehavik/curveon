@@ -440,6 +440,11 @@
     <string name="fuel_go_to">Åka till %1$s?</string>
     <string name="fuel_go_to_body">%1$s längre fram längs rutten. Läggs till som ett stopp.</string>
     <string name="yes">Ja</string>
+    <string name="no">Nej</string>
+    <string name="nav_remove_stop_ask">Ta bort %1$s?</string>
+    <string name="nav_add_stop_ask">Lägga till %1$s som stopp?</string>
+    <string name="nav_change_route_ask">Ändra aktiv rutt?</string>
+    <string name="nav_change_route_body">Detta ändrar rutten du navigerar på.</string>
     <string name="remove_stop">Ta bort stopp</string>
     <string name="nav_route">Rutt</string>
     <string name="add_stop">Lägg till stopp</string>

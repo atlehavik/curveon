@@ -452,6 +452,11 @@
     <string name="fuel_go_to">Jechać do: %1$s?</string>
     <string name="fuel_go_to_body">%1$s dalej na trasie. Zostanie dodane jako przystanek.</string>
     <string name="yes">Tak</string>
+    <string name="no">Nie</string>
+    <string name="nav_remove_stop_ask">Usunąć %1$s?</string>
+    <string name="nav_add_stop_ask">Dodać %1$s jako przystanek?</string>
+    <string name="nav_change_route_ask">Zmienić aktywną trasę?</string>
+    <string name="nav_change_route_body">Spowoduje to zmianę trasy, po której jedziesz.</string>
     <string name="remove_stop">Usuń przystanek</string>
     <string name="nav_route">Trasa</string>
     <string name="add_stop">Dodaj przystanek</string>

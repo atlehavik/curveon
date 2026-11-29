@@ -143,6 +143,8 @@ internal class DashboardScreenState(
     var phoneTab by mutableStateOf<PhoneTab?>(null)
     /** A place picked while riding or planning: a stop, the destination, or (planning) the start? */
     var pendingPlace by mutableStateOf<Pair<GeoPoint, String>?>(null)
+    /** A stop chosen while actively navigating: asks Yes / No before modifying the active route. */
+    var pendingAddStop by mutableStateOf<Pair<GeoPoint, String>?>(null)
     /** The road at the place held on the map (name, surface, speed limit), once looked up. */
     var roadInfo by mutableStateOf<com.curveon.data.routing.RoadInfo?>(null)
     /** The GPX tracks under a finger held on the map (name, colour), for the place there. */
@@ -242,7 +244,7 @@ internal class DashboardScreenState(
         when (purpose) {
             SearchPurpose.DESTINATION -> pickPlace(point, name)
             SearchPurpose.STOP -> when (val t = stopTarget) {
-                null -> viewModel.addStop(point, name)
+                null -> if (isNavigating && !planning) pendingAddStop = point to name else viewModel.addStop(point, name)
                 is StopTarget.Before -> viewModel.insertPreviewStop(t.index, point, name)
                 is StopTarget.Instead -> viewModel.replacePreviewStop(t.index, point, name)
             }
