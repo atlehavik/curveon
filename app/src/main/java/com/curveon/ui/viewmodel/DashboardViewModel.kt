@@ -37,7 +37,6 @@ import com.curveon.data.routing.Stop
 import com.curveon.data.search.PlaceSearch
 import com.curveon.data.search.SearchResult
 import com.curveon.data.update.ChangelogEntry
-import com.curveon.data.update.UpdateState
 import com.curveon.protocol.Message
 import com.curveon.routing.Geo
 import com.curveon.routing.LatLon
@@ -292,19 +291,9 @@ class DashboardViewModel(application: Application) : AndroidViewModel(applicatio
     fun markTripHelpSeen() = settings.edit().putBoolean("tripHelpSeen", true).apply()
     fun resetTripHelp() = settings.edit().putBoolean("tripHelpSeen", false).apply()
 
-    // ---------------------------------------------------------------- app updates (GitHub releases)
+    // ---------------------------------------------------------------- changelog
 
-    private val updates = AppUpdateController(application, viewModelScope, settings, tourSeen = { tourSeen }, untilAwake = { untilAwake() })
-    /** A newer version on GitHub, and how far downloading and installing it has come. */
-    val appUpdate: StateFlow<UpdateState> = updates.appUpdate
-    /** A newer version was just found by the startup check (once per version): its number. */
-    val updateAnnounced: SharedFlow<String> = updates.updateAnnounced
-
-    /** Looks for a newer version now (Settings → Help, or [quiet]ly by itself). */
-    fun checkForUpdate(quiet: Boolean = false) = updates.checkForUpdate(quiet)
-
-    /** Downloads the new version and hands it to Android's installer, which asks the rider to confirm. */
-    fun installUpdate() = updates.installUpdate()
+    private val updates = AppUpdateController(application, settings)
 
     /** What changed, newest version first, in the rider's language. */
     fun changelog(): List<ChangelogEntry> = updates.changelog()
@@ -1195,8 +1184,6 @@ class DashboardViewModel(application: Application) : AndroidViewModel(applicatio
         restorePlan()
         restoreTrip()
         viewModelScope.launch { while (true) { delay(60_000); untilAwake(); updateMapDark() } }
-        // A new version on GitHub: looked for soon after start, then now and then (see AppUpdateController.start).
-        updates.start()
         // The service's notification says when a trip is navigated (the companion's battery test reads it).
         viewModelScope.launch { isNavigating.collect { com.curveon.RideService.navigation(application, it) } }
         viewModelScope.launch { phoneCompanion.notifications.collect { n -> com.curveon.RideService.call(application, n.any { it.isOngoingCall }) } }

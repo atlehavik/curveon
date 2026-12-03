@@ -25,7 +25,6 @@ import com.curveon.R
 import com.curveon.data.bluetooth.PhoneCompanionManager
 import com.curveon.data.map.InstalledMap
 import com.curveon.data.map.MapDownloadState
-import com.curveon.data.update.UpdateState
 import com.curveon.ui.theme.*
 import com.curveon.ui.viewmodel.MapDetail
 import com.curveon.ui.viewmodel.RoadContrast
@@ -100,8 +99,7 @@ data class SettingsState(
     val routingDataStatus: String,
     val searchStatus: String,
     val speedLimitsStatus: String = "",
-    val mapLayers: Set<com.curveon.data.search.MapLayer> = emptySet(),
-    val appUpdate: UpdateState = UpdateState.Idle
+    val mapLayers: Set<com.curveon.data.search.MapLayer> = emptySet()
 )
 
 /** What the Settings screen can change. */
@@ -151,8 +149,6 @@ class SettingsActions(
     /** Settings → Help: the welcome tour again. */
     val onTour: () -> Unit = {},
     val onMapLayer: (com.curveon.data.search.MapLayer, Boolean) -> Unit = { _, _ -> },
-    val onCheckUpdate: () -> Unit = {},
-    val onInstallUpdate: () -> Unit = {},
     /** Settings → Help: what changed in each version. */
     val onWhatsNew: () -> Unit = {}
 )
@@ -186,8 +182,8 @@ private fun MapLayerChips(on: Set<com.curveon.data.search.MapLayer>, onToggle: (
  * there is room for more.
  */
 @Composable
-fun SettingsDialog(state: SettingsState, actions: SettingsActions, phone: PhoneCompanionManager, openEngine: Boolean = false, openHelp: Boolean = false, onDismiss: () -> Unit) {
-    var tab by rememberSaveable { mutableStateOf(when { openEngine -> SettingsTab.ENGINE; openHelp -> SettingsTab.HELP; else -> SettingsTab.DISPLAY }) }
+fun SettingsDialog(state: SettingsState, actions: SettingsActions, phone: PhoneCompanionManager, openEngine: Boolean = false, onDismiss: () -> Unit) {
+    var tab by rememberSaveable { mutableStateOf(if (openEngine) SettingsTab.ENGINE else SettingsTab.DISPLAY) }
     var confirmDelete by remember { mutableStateOf<InstalledMap?>(null) }
     PagedCockpitDialog(
         title = stringResource(R.string.settings), icon = Icons.Default.Settings, accent = TextSecondary, onDismiss = onDismiss, tag = "settings_dialog",
@@ -373,7 +369,7 @@ fun SettingsDialog(state: SettingsState, actions: SettingsActions, phone: PhoneC
                             Text(state.speedLimitsStatus, color = TextSecondary, fontSize = 13.sp)
                         }
                     }
-                    SettingsTab.HELP -> Page { AppVersionCard(state.appUpdate, actions); HelpPage(actions.onTour) }
+                    SettingsTab.HELP -> Page { AppVersionCard(actions); HelpPage(actions.onTour) }
                 }
         }
         pageFor(current)

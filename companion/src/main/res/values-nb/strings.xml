@@ -57,4 +57,5 @@
     <string name="notification_text">Deler musikk, meldinger og anrop med nettbrettet</string>
     <string name="duration_min">%1$d min</string>
     <string name="duration_h_min">%1$d t %2$d min</string>
+    <string name="privacy_policy">Personvernerklæring</string>
 </resources>

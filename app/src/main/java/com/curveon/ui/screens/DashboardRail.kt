@@ -31,20 +31,18 @@ import com.curveon.ui.components.*
 import com.curveon.ui.theme.*
 import com.curveon.ui.viewmodel.DashboardViewModel
 
-/** The rail with what its buttons show: unread messages, a new version, an SOS, sharing, a ride recorded while standing. */
+/** The rail with what its buttons show: unread messages, an SOS, sharing, a ride recorded while standing. */
 @Composable
 internal fun DashboardRail(viewModel: DashboardViewModel, state: DashboardScreenState, portrait: Boolean) {
     val phone = viewModel.phoneCompanion
     val isFullScreenMap by viewModel.isFullScreenMap.collectAsStateWithLifecycle()
     val notifications by phone.notifications.collectAsStateWithLifecycle()
-    val appUpdate by viewModel.appUpdate.collectAsStateWithLifecycle()
     val groupSos by phone.groups.sos.collectAsStateWithLifecycle()
     Rail(
         flash = state.railFlash,
         vertical = !portrait,
         isFullScreenMap = isFullScreenMap,
         unread = notifications.size,
-        updateWaiting = appUpdate is com.curveon.data.update.UpdateState.Available,
         groupAlert = groupSos.values.any { !it.mine },
         sharingPosition = sharingPosition(viewModel),
         recordingResting = state.recordingResting,
@@ -76,8 +74,6 @@ private fun Rail(
     vertical: Boolean,
     isFullScreenMap: Boolean,
     unread: Int,
-    /** A new version of the app is out: a dot on Settings. */
-    updateWaiting: Boolean,
     /** Someone in the group has sent an SOS: a red dot on the group button. */
     groupAlert: Boolean = false,
     /** A group or a friend gets the rider's position: a green dot on the group button, so it is never forgotten. */
@@ -118,10 +114,7 @@ private fun Rail(
         }
     }
     val settings: @Composable () -> Unit = {
-        Box {
-            RailButton(Icons.Default.Settings, stringResource(R.string.settings), TextPrimary, TextPrimary, filled = active == RailPanel.SETTINGS, tag = "rail_settings", target = TourTarget.SETTINGS, onClick = { onPress(RailPanel.SETTINGS) })
-            if (updateWaiting) Box(Modifier.align(Alignment.TopEnd).padding(4.dp).size(12.dp).clip(CircleShape).background(ElectricCyan))
-        }
+        RailButton(Icons.Default.Settings, stringResource(R.string.settings), TextPrimary, TextPrimary, filled = active == RailPanel.SETTINGS, tag = "rail_settings", target = TourTarget.SETTINGS, onClick = { onPress(RailPanel.SETTINGS) })
     }
     // The map toggle shows a mode, not a screen: it only changes its symbol.
     val mapToggle: @Composable () -> Unit = {

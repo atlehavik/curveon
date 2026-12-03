@@ -165,26 +165,18 @@ The X7 on the handlebars and the Pixel are often reached over wifi instead of US
   (`adb mdns services` may still show a stale entry). Once connected, `adb -s <ip:port> tcpip 5555`
   and use `<ip>:5555` from then on: that survives wifi drops until a reboot.
 
-## Releases and in-app updates
+## Releases
 
-Curveon looks for a newer version on this repo's GitHub releases when it starts (release builds
-only; offline it tries again every half hour, then once a day) and from Settings → Help, then
-downloads the APK and hands it to Android's installer. For a release it can find:
+Google Play handles app updates (in-app self-updating from GitHub was removed after `v1.2.13`). For a new release:
 
-1. Raise `versionCode` and `versionName` in `app/build.gradle.kts`.
-2. Add the version, newest first, to `app/src/main/assets/changelog.json` (English and Norwegian):
-   it is shown once after the update, and under Settings → Help → What's new. Only the version
+1. Raise `versionCode` and `versionName` in `app/build.gradle.kts` (and `companion/build.gradle.kts` if Companion changed).
+2. Add the version, newest first, to `app/src/main/assets/changelog.json` (all eleven languages):
+   it is shown once after an update, and under Settings → Help → What's new. Only the version
    being prepared gets new points: once a version is released its entry never changes (changes made
    after a release start the next version's entry).
-3. `./gradlew :app:assembleRelease` with `KEYSTORE_PATH`, `STORE_PASSWORD` and `KEY_PASSWORD` set
-   for the release key (the maintainer keeps them outside git).
-4. Release tagged `v<versionName>` (e.g. `v1.1`) with the APK named `Curveon-<versionName>.apk`:
-   `gh release create v1.1 Curveon-1.1.apk --title "Curveon 1.1" --notes "..."`.
-   The notes are shown in the app before installing.
-
-Only builds signed with the release key can update this way; debug and ride builds look only when
-asked, and Android refuses the release APK over them. The Play build (`play` build type) has no
-update check and no permission to install packages: Play does the updating there.
+3. Build signed Play bundles with `KEYSTORE_PATH`, `STORE_PASSWORD` and `KEY_PASSWORD` set:
+   `./gradlew :app:bundlePlay :companion:bundleRelease`
+   (`app/build/outputs/bundle/play/app-play.aab` and `companion/build/outputs/bundle/release/companion-release.aab`).
 
 ## Offline data (by hand)
 

@@ -10,10 +10,17 @@ Notater fra samtalene 2026-10-11/12 og 2026-10-18. Ikke committet.
   `source <signing.env> && ./gradlew :app:bundlePlay :companion:bundleRelease`
   - `app/build/outputs/bundle/play/app-play.aab` (hovedappen, `com.curveon.app`, ca. 30 MB)
   - `companion/build/outputs/bundle/release/companion-release.aab` (telefon, `com.curveon.companion`, ca. 6 MB)
-- **`play`-byggtypen i `:app`** (2026-10-18) er `release` uten selvoppdatering: `BuildConfig.SELF_UPDATE` er
-  `false`, `src/play/AndroidManifest.xml` fjerner `REQUEST_INSTALL_PACKAGES`, og oppdateringssjekken
-  (oppstart og «Se etter oppdatering» i Settings → Help) er av. «Hva er nytt» og GitHub-lenken er der fortsatt.
-  GitHub-APK-en (`assembleRelease`) har alt som før. Companion har ingen selvoppdatering.
+- **Selvoppdatering fra GitHub fjernet helt (2026-12-03, fra versjon `2.0.0`):** `v1.2.13` var siste utgave med
+  automatisk GitHub-oppdatering. Fra `2.0.0` (`versionCode = 19`, Companion `versionCode = 15`) er `AppUpdates.kt`
+  (`PackageInstaller`), `InstallResultReceiver`, `REQUEST_INSTALL_PACKAGES` og «Nedlastinger» i GitHub-teksten fjernet
+  fullstendig fra alle bygg. «Hva er nytt» (tilbakestilt til `2.0.0`), GitHub-kildekodelenke og lenke til
+  personvernerklæringen (`https://curveon.no/privacy.html`) ligger under Innstillinger → Hjelp (og personvernlenke i
+  Companion). `play`-byggtypen i `:app` er beholdt som alias til `release` slik at `:app:bundlePlay` virker som før.
+- **Personvernerklæring oppdatert (2026-12-03):** `privacy/privacy-policy.{nb,en}.md` og `website/privacy.html` har
+  nå dato, navn (`Atle Håvik`), e-post (`mail@curveon.no`), MET Norway-vær og 30-min posisjonsminne. Husk å publisere
+  `website/privacy.html` til `curveon.no` med `tools/deploy-website.sh --apply`.
+- **16 KB-kravet verifisert (2026-12-03):** Alle 64-bits `.so`-filer (MapLibre, CameraX/AndroidX) har `LOAD p_align = 0x4000`
+  og lagres ukomprimert. Overture Maps er lagt inn i kartkrediteringen under Innstillinger → Kart og data.
 - Kartdata ligger ikke i appen (lastes ned i Settings), så størrelsen er ikke et problem.
 - `.gitignore` dekker `*.jks`, `*.keystore`, `signing.env`.
 - Release-bygg skjuler utviklerverktøy via `BuildConfig.DEV` (demo data, fake OBD, companionens test-kort).

@@ -22,7 +22,6 @@ internal fun SettingsPanel(viewModel: DashboardViewModel, state: DashboardScreen
         actions = settingsActions(viewModel, state, imports, onFuelSetup = { showFuelSetup = true }, onBrowseMaps = { showMapCatalog = true }),
         phone = viewModel.phoneCompanion,
         openEngine = state.settingsOnEngine,
-        openHelp = state.settingsOnHelp,
         onDismiss = { state.showSettings = false }
     )
     if (showFuelSetup) {
@@ -86,7 +85,6 @@ private fun settingsState(
     val demoMode by viewModel.demoMode.collectAsStateWithLifecycle()
     val mapLayers by viewModel.mapLayers.collectAsStateWithLifecycle()
     val routingDataStatus by viewModel.routingDataStatus.collectAsStateWithLifecycle()
-    val appUpdate by viewModel.appUpdate.collectAsStateWithLifecycle()
     val locale = androidx.compose.ui.platform.LocalConfiguration.current.locales[0]
     val autoZoom by viewModel.autoZoom.collectAsStateWithLifecycle()
     return SettingsState(
@@ -110,8 +108,7 @@ private fun settingsState(
         mapLayers = mapLayers,
         mapName = { id -> viewModel.mapCatalog.byId[id]?.let { if (it.parent.isEmpty()) it.displayName(locale) else it.name } ?: id },
         routingDataStatus = routingDataStatus, searchStatus = remember(installedMaps) { viewModel.searchStatus() },
-        speedLimitsStatus = remember(installedMaps) { viewModel.speedLimitsStatus() },
-        appUpdate = appUpdate
+        speedLimitsStatus = remember(installedMaps) { viewModel.speedLimitsStatus() }
     )
 }
 
@@ -172,8 +169,6 @@ private fun settingsActions(
         onBrowseMaps = onBrowseMaps,
         onTour = { state.showSettings = false; state.tourIsFirst = false; state.showTour = true; viewModel.resetTripHelp() },
         onMapLayer = viewModel::setMapLayer,
-        onCheckUpdate = { viewModel.checkForUpdate() },
-        onInstallUpdate = viewModel::installUpdate,
         onWhatsNew = { state.whatsNew = viewModel.changelog() }
     )
 }

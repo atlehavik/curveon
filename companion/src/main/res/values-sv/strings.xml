@@ -57,4 +57,5 @@
     <string name="notification_text">Delar musik, meddelanden och samtal med surfplattan</string>
     <string name="duration_min">%1$d min</string>
     <string name="duration_h_min">%1$d tim %2$d min</string>
+    <string name="privacy_policy">Integritetspolicy</string>
 </resources>

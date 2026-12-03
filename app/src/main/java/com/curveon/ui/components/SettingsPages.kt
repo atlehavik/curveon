@@ -18,7 +18,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.curveon.R
-import com.curveon.data.update.UpdateState
 import com.curveon.ui.theme.*
 import androidx.compose.ui.graphics.Color
 
@@ -97,55 +96,19 @@ internal fun ColumnScope.EngineSettings(state: SettingsState, actions: SettingsA
     }
 }
 
-/** Settings → Help: this version, a newer one on GitHub (download and install; not in the Play build), and what's new. */
+/** Settings → Help: this version, what's new, source code, privacy policy, and feedback. */
 @Composable
-internal fun AppVersionCard(update: UpdateState, actions: SettingsActions) {
-    val release = when (update) {
-        is UpdateState.Available -> update.release
-        is UpdateState.Downloading -> update.release
-        is UpdateState.Installing -> update.release
-        is UpdateState.Failed -> update.release
-        else -> null
-    }
-    Column(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp))
-            .background(if (release != null) ElectricCyan.copy(alpha = 0.12f) else CockpitSurfaceVariant)
-            .padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp)
+internal fun AppVersionCard(actions: SettingsActions) {
+    Row(
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(CockpitSurfaceVariant).padding(16.dp),
+        verticalAlignment = Alignment.CenterVertically
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Icon(if (release != null) Icons.Default.SystemUpdate else Icons.Default.Info, null,
-                tint = if (release != null) ElectricCyan else TextSecondary, modifier = Modifier.size(28.dp))
-            Spacer(Modifier.width(14.dp))
-            Column(Modifier.weight(1f).padding(end = 12.dp)) {
-                Text(
-                    if (release != null) stringResource(R.string.update_available, release.version)
-                    else stringResource(R.string.app_name) + " " + com.curveon.BuildConfig.VERSION_NAME,
-                    color = TextPrimary, fontSize = 17.sp, fontWeight = FontWeight.Bold
-                )
-                val status = when (update) {
-                    UpdateState.Checking -> stringResource(R.string.update_checking)
-                    UpdateState.UpToDate -> stringResource(R.string.update_up_to_date)
-                    is UpdateState.Installing -> stringResource(R.string.update_installing)
-                    is UpdateState.Downloading -> stringResource(R.string.update_downloading, (update.fraction * 100).toInt())
-                    is UpdateState.Failed -> update.message
-                    is UpdateState.Available -> stringResource(R.string.update_version, com.curveon.BuildConfig.VERSION_NAME)
-                    UpdateState.Idle -> null
-                }
-                if (status != null) Text(status, color = if (update is UpdateState.Failed) WarningRed else TextSecondary, fontSize = 13.sp)
-            }
-            when {
-                !com.curveon.BuildConfig.SELF_UPDATE -> Unit // Google Play updates the app
-                update is UpdateState.Downloading || update is UpdateState.Installing || update == UpdateState.Checking -> Unit
-                release != null -> Button(onClick = actions.onInstallUpdate, colors = ButtonDefaults.buttonColors(containerColor = ElectricCyan)) {
-                    Text(stringResource(R.string.update_install), color = OnCyan, fontWeight = FontWeight.Bold)
-                }
-                else -> OutlinedButton(onClick = actions.onCheckUpdate) { Text(stringResource(R.string.update_check), color = ElectricCyan) }
-            }
-        }
-        if (update is UpdateState.Downloading) LinearProgressIndicator(progress = { update.fraction }, Modifier.fillMaxWidth(), color = ElectricCyan)
-        // The release's own notes from GitHub, before it is installed.
-        if (release != null && release.notes.isNotBlank()) Text(release.notes.take(600), color = TextSecondary, fontSize = 13.sp)
+        Icon(Icons.Default.Info, null, tint = TextSecondary, modifier = Modifier.size(28.dp))
+        Spacer(Modifier.width(14.dp))
+        Text(
+            stringResource(R.string.app_name) + " " + com.curveon.BuildConfig.VERSION_NAME,
+            color = TextPrimary, fontSize = 17.sp, fontWeight = FontWeight.Bold
+        )
     }
     Row(
         Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(CockpitSurfaceVariant)
@@ -174,10 +137,24 @@ internal fun AppVersionCard(update: UpdateState, actions: SettingsActions) {
         }
         Icon(Icons.Default.OpenInNew, null, tint = TextMuted)
     }
+    Row(
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(CockpitSurfaceVariant)
+            .clickable { runCatching { uri.openUri(PRIVACY_URL) } }.padding(16.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Icon(Icons.Default.Policy, null, tint = ElectricCyan, modifier = Modifier.size(28.dp))
+        Spacer(Modifier.width(14.dp))
+        Column(Modifier.weight(1f)) {
+            Text(stringResource(R.string.privacy_policy_title), color = TextPrimary, fontSize = 17.sp, fontWeight = FontWeight.Bold)
+            Text(stringResource(R.string.privacy_policy_hint), color = TextSecondary, fontSize = 13.sp)
+        }
+        Icon(Icons.Default.OpenInNew, null, tint = TextMuted)
+    }
     FeedbackCard()
 }
 
 private const val GITHUB_URL = "https://github.com/atlehavik/curveon"
+private const val PRIVACY_URL = "https://curveon.no/privacy.html"
 
 /** Settings → Help: the welcome tour, and what every symbol in the app means. */
 @Composable

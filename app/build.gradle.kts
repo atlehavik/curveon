@@ -12,8 +12,8 @@ android {
     applicationId = "com.curveon.app"
     minSdk = 29
     targetSdk = 36
-    versionCode = 18
-    versionName = "1.2.13"
+    versionCode = 19
+    versionName = "2.0.0"
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
   }
@@ -33,7 +33,6 @@ android {
     // ride is in every build.
     debug {
       buildConfigField("boolean", "DEV", "true")
-      buildConfigField("boolean", "SELF_UPDATE", "true")
     }
     // Like release (not debuggable, so ART runs routing at full speed) but signed with the debug
     // key, so it installs over a debug build and keeps the app's data. For the bike tablet.
@@ -42,23 +41,18 @@ android {
       isDebuggable = false
       matchingFallbacks += "release"
       buildConfigField("boolean", "DEV", "true")
-      buildConfigField("boolean", "SELF_UPDATE", "true")
     }
     release {
       buildConfigField("boolean", "DEV", "false")
-      // Updates itself from the GitHub releases page (sideloaded builds only).
-      buildConfigField("boolean", "SELF_UPDATE", "true")
       isCrunchPngs = false
       isMinifyEnabled = false
       proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
       signingConfig = signingConfigs.getByName("release")
     }
-    // The Google Play bundle (`:app:bundlePlay`): release, but Play updates it, so no installer
-    // permission and no update check (src/play/AndroidManifest.xml drops REQUEST_INSTALL_PACKAGES).
+    // Kept as an alias of release so `:app:bundlePlay` keeps working (Google Play handles all updates).
     create("play") {
       initWith(getByName("release"))
       matchingFallbacks += "release"
-      buildConfigField("boolean", "SELF_UPDATE", "false")
     }
   }
   compileOptions {

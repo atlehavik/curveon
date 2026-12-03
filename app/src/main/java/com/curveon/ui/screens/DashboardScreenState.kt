@@ -136,7 +136,6 @@ internal class DashboardScreenState(
     /** Settings opened from the engine panel: start on its page. */
     var settingsOnEngine by mutableStateOf(false)
     /** Settings opened while a new version waits: start on Help, where it is. */
-    var settingsOnHelp by mutableStateOf(false)
     /** What's new: shown once after an update, and from Settings → Help. */
     var whatsNew by mutableStateOf<List<com.curveon.data.update.ChangelogEntry>?>(null)
     /** The phone app's open tab; null when closed. */
@@ -341,7 +340,7 @@ internal class DashboardScreenState(
             RailPanel.GPX -> showGpx = true
             RailPanel.PHONE -> phoneTab = PhoneTab.FAVORITES
             RailPanel.GROUP -> showGroup = true
-            RailPanel.SETTINGS -> { settingsOnHelp = viewModel.appUpdate.value is com.curveon.data.update.UpdateState.Available; showSettings = true }
+            RailPanel.SETTINGS -> showSettings = true
         }
     }
 

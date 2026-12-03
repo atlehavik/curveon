@@ -20,5 +20,17 @@ object Changelog {
 
     /** The versions newer than [since] (all when null). */
     fun since(entries: List<ChangelogEntry>, since: String?) =
-        entries.filter { since == null || AppUpdates.isNewer(it.version, since) }
+        entries.filter { since == null || isNewer(it.version, since) }
+
+    /** "1.10" is newer than "1.9", and "2.0.0" than "1.12". */
+    fun isNewer(candidate: String, current: String): Boolean {
+        fun parts(v: String) = v.split('.', '-').map { it.toIntOrNull() ?: 0 }
+        val a = parts(candidate)
+        val b = parts(current)
+        for (i in 0 until maxOf(a.size, b.size)) {
+            val d = a.getOrElse(i) { 0 } - b.getOrElse(i) { 0 }
+            if (d != 0) return d > 0
+        }
+        return false
+    }
 }

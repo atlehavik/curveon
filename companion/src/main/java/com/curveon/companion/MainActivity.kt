@@ -164,6 +164,14 @@ class MainActivity : ComponentActivity() {
             // Greyed out: say why, so it doesn't look broken.
             if (!status.serviceRunning && !hasBluetooth())
                 Text("Needs the Bluetooth permission first: tap Grant under Setup.", color = Muted, fontSize = 13.sp)
+
+            val uri = androidx.compose.ui.platform.LocalUriHandler.current
+            TextButton(
+                onClick = { runCatching { uri.openUri(PRIVACY_URL) } },
+                modifier = Modifier.align(Alignment.CenterHorizontally)
+            ) {
+                Text(stringResource(R.string.privacy_policy), color = Muted, fontSize = 13.sp)
+            }
         }
     }
 
@@ -341,6 +349,7 @@ class MainActivity : ComponentActivity() {
     private fun hasNotificationAccess() = CurveonNotificationListener.isEnabled(this)
 
     companion object {
+        private const val PRIVACY_URL = "https://curveon.no/privacy.html"
         private val Bg = Color(0xFF0B1016)
         private val Surface = Color(0xFF151C24)
         private val Cyan = Color(0xFF00E5FF)

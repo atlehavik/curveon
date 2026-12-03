@@ -1,13 +1,13 @@
 # Curveon privacy policy
 
-Effective [date]. This policy covers the apps **Curveon** (`com.curveon.app`) and **Curveon Companion**
+Effective 3 December 2026. This policy covers the apps **Curveon** (`com.curveon.app`) and **Curveon Companion**
 (`com.curveon.companion`).
 
 **In short:** Curveon has no accounts, no advertising and no analytics. What the apps read on your phone stays
 on your own devices. What leaves them is requests to online map and search services and, if you choose to ride
 with others, encrypted messages through a relay server we run. The relay cannot read the content.
 
-Controller and contact: [name], [email address].
+Controller and contact: Atle Håvik, mail@curveon.no.
 
 ## What the apps use, and why
 
@@ -39,12 +39,11 @@ Only when you use these functions, and only over an encrypted connection (HTTPS)
   from BRouter (brouter.de); search data and speed limits from Curveon's data repository on GitHub (github.com).
   If you plan a trip online without a downloaded country, only the routing data that trip needs is fetched.
   These services see your IP address and which regions you ask for.
-- **New versions** (only the edition from GitHub): Curveon asks GitHub (api.github.com) whether a new version
-  is out, and downloads it from there. GitHub sees your IP address.
-
 - **Bug reports and ideas** (Settings → Help, only when you tap Send). Your text, selected images, app version,
   device model and Android version — plus the start of the latest crash report if you leave it ticked — go through our
-  relay (relay.curveon.no) to a **public** GitHub issue (github.com/atlehavik/curveon), where anyone can read it. The
+  relay (relay.curveon.no) to a **public** GitHub issue (github.com/atlehavik/curveon), where anyone can read it.
+  Images, as well as text flagged for profanity or external links, are held on the relay for review before being
+  published. Anything rejected or left unreviewed after 14 days is deleted without being published. Otherwise, the
   relay forwards the report without storing it; images are re-encoded first to strip location metadata. GitHub
   (Microsoft) handles the issue under its own privacy terms. The app saves the issue number and link so you can follow
   it, and checks its status on GitHub when you open Help. Contact us if you would like an issue removed.
@@ -55,16 +54,18 @@ With downloaded maps you can ride fully offline.
 
 This is optional and off until you add a friend or start a group.
 
-- **What you share:** your position (only while sharing, and only with the active group), nickname, colour and
-  profile picture, routes and shared trips, and an SOS alert if you trigger one. The group's members see this.
-- **End-to-end encrypted:** all of this is encrypted on your device with a key only the group's members hold,
-  before it is sent. The relay cannot read positions, names, pictures or routes.
+- **What you share:** your position (only while sharing — either with the active group or with selected friends you
+  explicitly enable sharing for), nickname, colour and profile picture, routes and shared trips, and an SOS alert if
+  you trigger one. The group's members or selected friends see this.
+- **End-to-end encrypted:** all of this is encrypted on your device with a key only the group's members or your friend
+  hold, before it is sent. The relay cannot read positions, names, pictures or routes.
 - **The relay** (relay.curveon.no) is run by us on a server at netcup in Germany. It forwards the
   encrypted messages. It sees your IP address when you connect (used to limit abuse, not kept in a log), group
   and participant IDs that cannot be tied to you as a person, and the size and timing of messages.
 - **What the relay stores** (encrypted): the latest profile per participant, the latest routes, changes to shared
-  trips, friends' invitations and an active SOS alert (until cancelled, at most 12 hours). Positions are never
-  stored. Everything is deleted automatically after 30 days of inactivity.
+  trips, friends' invitations and an active SOS alert (until cancelled, at most 12 hours). The latest position is held
+  encrypted in memory for up to 30 minutes and is never written to disk. Everything else is deleted automatically after
+  30 days of inactivity.
 - **Friends** are private channels between two people. Friend invitations travel as a code or QR code you hand
   over yourself.
 - **Leaving and deleting:** you can leave a group or remove a friend at any time. What is left on the relay is
@@ -87,7 +88,7 @@ You decide each permission in Android's settings, and the apps tell you what sto
 example the call log: the phone view's Recents tab stays empty). We hold no personal data about you
 apart from the encrypted data kept temporarily on the relay, so there is little to request access to. You have
 the right to access, correction and deletion under the GDPR, and to complain to the Norwegian Data Protection
-Authority (Datatilsynet). Contact [email address].
+Authority (Datatilsynet). Contact mail@curveon.no.
 
 ## The web planner
 

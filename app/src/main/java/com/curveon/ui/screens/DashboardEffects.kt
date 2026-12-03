@@ -39,7 +39,7 @@ private fun TimerEffects(viewModel: DashboardViewModel, state: DashboardScreenSt
     val bannerKey = newestMessage(notifications)?.let { bannerKey(it) }
     LaunchedEffect(bannerKey) { if (bannerKey != null) { delay(MESSAGE_BANNER_MS); state.bannerHidden = bannerKey } }
     LaunchedEffect(state.roadNameShown) { if (state.roadNameShown) { delay(6_000); state.roadNameShown = false } }
-    LaunchedEffect(state.showSettings) { if (!state.showSettings) { state.settingsOnEngine = false; state.settingsOnHelp = false } }
+    LaunchedEffect(state.showSettings) { if (!state.showSettings) { state.settingsOnEngine = false } }
     // The welcome tour: once on the first start (when the screen has settled), and from Settings → Help.
     // The very first one starts with the choice of language.
     LaunchedEffect(Unit) { if (!viewModel.tourSeen) { delay(900); state.tourIsFirst = true; state.showTour = true } }
@@ -87,7 +87,6 @@ private fun IncomingEffects(viewModel: DashboardViewModel, state: DashboardScree
         }
     }
     LaunchedEffect(Unit) { viewModel.stopReached.collect { state.reachedStop = it } }
-    LaunchedEffect(Unit) { viewModel.updateAnnounced.collect { state.toast = context.getString(R.string.toast_update_available, it) } }
     LaunchedEffect(Unit) { viewModel.takeNewChanges().takeIf { it.isNotEmpty() }?.let { delay(1200); state.whatsNew = it } }
     // Fresh call log each time the phone opens (the contacts come along).
     LaunchedEffect(state.phoneTab != null) { if (state.phoneTab != null) phone.refreshPhoneBook() }

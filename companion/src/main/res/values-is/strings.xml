@@ -57,4 +57,5 @@
     <string name="notification_text">Deilir tónlist, skilaboðum og símtölum með spjaldtölvunni</string>
     <string name="duration_min">%1$d mín</string>
     <string name="duration_h_min">%1$d klst. %2$d mín</string>
+    <string name="privacy_policy">Persónuverndarstefna</string>
 </resources>
