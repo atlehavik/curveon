@@ -7,7 +7,8 @@
       "Changing an active route while riding now asks for a clear Yes or No before anything is altered. Removing a stop, adding a stop, applying route edits, or ending navigation all show large, glove-friendly confirmation buttons so an accidental tap on the screen never disrupts your trip.",
       "Night mode in normal contrast is now easier on the eyes: minor streets and paths are toned down so they no longer glare or compete with the main roads and place names. High contrast stays as bright as before if you prefer maximum visibility.",
       "Good-weather roundtrips along the coast now stay on land instead of heading out over open sea, and roundtrips no longer jump across water between islands when a route point lands offshore. Ferry counts on routes ending at cut-off roads are now kept accurate too.",
-      "Fixed an occasional crash that could happen when rebuilding the screen (for example after changing language) while the map was decluttering minor town streets."
+      "Fixed an occasional crash that could happen when rebuilding the screen (for example after changing language) while the map was decluttering minor town streets.",
+      "Eliminated background battery drain by making background ride logging power-aware, cleared the 'Waiting for GPS position' banner automatically as soon as GPS locks on, refined wording across all eleven languages, and fixed group replay, ride resume, and Companion issues on Android 10–11."
     ],
     "nb": [
       "Rutedataene holder seg nå oppdatert av seg selv. Tidligere kom kartrettelser og nye veier bare inn første gang et område ble lastet ned. Nå oppdateres rutedataene automatisk når de er over en måned gamle og en nyere utgave er klar – både når du oppdaterer et land, og stille i bakgrunnen når du planlegger på nett. Turen du planlegger bruker dataene som ligger der, og neste tur får de oppdaterte veiene.",
@@ -15,7 +16,8 @@
       "Endringer på en aktiv rute under kjøring krever nå et tydelig Ja eller Nei før noe skjer. Å fjerne eller legge til stopp, lagre ruteendringer eller avslutte navigeringen viser store, hanskevennlige bekreftelsesknapper, slik at et tilfeldig trykk på skjermen ikke ødelegger turen.",
       "Nattmodus med normal kontrast er nå mer behagelig for øyet: småveier og stier er dempet ned så de ikke lenger lyser så sterkt eller konkurrerer med hovedveiene og stedsnavnene. Høy kontrast er like tydelig som før hvis du vil ha maksimal synlighet.",
       "Rundturer etter godt vær langs kysten holder seg nå på land i stedet for å peke ut mot åpent hav, og rundturer hopper ikke lenger over vann mellom øyer hvis et punkt havner i sjøen. Antall ferger på ruter som ender på avskårne veier telles nå også riktig.",
-      "Rettet en sporadisk krasj som kunne oppstå når skjermen ble lastet inn på nytt (for eksempel etter språkbytte) mens kartet forenklet smågatene i byer."
+      "Rettet en sporadisk krasj som kunne oppstå når skjermen ble lastet inn på nytt (for eksempel etter språkbytte) mens kartet forenklet smågatene i byer.",
+      "Eliminerte batteritapping i bakgrunnen med strømbevisst turlogging, fjernet «Venter på GPS-posisjon» automatisk straks GPS-signalet er på plass, forbedret tekstene på alle elleve språk, og rettet feil i grupper, tur-gjenopptak og Companion på Android 10–11."
     ],
     "sv": [
       "Ruttdata håller sig nu uppdaterade automatiskt. Tidigare nådde karträttelser och nya vägar bara din enhet första gången ett område laddades ner. Nu uppdateras ruttdata automatiskt när de är över en månad gamla och en nyare version finns – både när du uppdaterar ett land och tyst i bakgrunden när du planerar online. Den aktuella turen använder befintliga data, och nästa tur får de uppdaterade vägarna.",
@@ -23,7 +25,8 @@
       "Ändringar av en aktiv rutt under körning kräver nu ett tydligt Ja eller Nej innan något ändras. När du tar bort eller lägger till stopp, sparar ruttändringar eller avslutar navigeringen visas stora, handskvänliga knappar så att ett oavsiktligt tryck aldrig stör turen.",
       "Nattläget med normal kontrast är nu skonsammare för ögonen: småvägar och stigar har dämpats så att de inte längre bländar eller konkurrerar med huvudvägarna och ortsnamnen. Hög kontrast är lika tydlig som tidigare om du vill ha maximal synlighet.",
       "Rundturer efter fint väder längs kusten håller sig nu på land i stället för att peka ut över öppet hav, och rundturer hoppar inte längre över vatten mellan öar om en punkt hamnar i sjön. Antalet färjor på rutter som slutar på avskurna vägar räknas nu också rätt.",
-      "Åtgärdade en tillfällig krasch som kunde uppstå när skärmen byggdes om (till exempel efter språkbyte) medan kartan rensade bort smågator i städer."
+      "Åtgärdade en tillfällig krasch som kunde uppstå när skärmen byggdes om (till exempel efter språkbyte) medan kartan rensade bort smågator i städer.",
+      "Tog bort batteridränering i bakgrunden med strömmedveten turloggning, rensar nu automatiskt meddelandet «Väntar på GPS-position» så snart GPS-signalen är klar, finslipade texter på alla elva språk samt fixade grupp-, återupptagnings- och Companion-problem på Android 10–11."
     ],
     "da": [
       "Rutedata holder sig nu opdaterede automatisk. Tidligere nåede kortrettelser og nye veje kun din enhed første gang et område blev hentet. Nu opdateres rutedata automatisk, når de er over en måned gamle, og der findes en nyere version – både når du opdaterer et land, og stille i baggrunden når du planlægger online. Den aktuelle tur bruger de data, der allerede ligger på enheden, og næste tur får de opdaterede veje.",
@@ -31,7 +34,8 @@
       "Ændringer i en aktiv rute under kørslen kræver nu et tydeligt Ja eller Nej, før noget ændres. Når du fjerner eller tilføjer stop, gemmer ruteændringer eller afslutter navigationen, vises store, handskevenlige knapper, så et tilfældigt tryk på skærmen aldrig ødelægger turen.",
       "Nattilstand med normal kontrast er nu mere behagelig for øjnene: småveje og stier er dæmpet, så de ikke længere lyser så skarpt eller konkurrerer med hovedvejene og stednavnene. Høj kontrast er lige så tydelig som før, hvis du ønsker maksimal synlighed.",
       "Rundture efter godt vejr langs kysten holder sig nu på land i stedet for at pege ud over åbent hav, og rundture hopper ikke længere over vand mellem øer, hvis et punkt lander i havet. Antallet af færger på ruter, der ender på afskårne veje, tælles nu også rigtigt.",
-      "Rettede et lejlighedsvist nedbrud, som kunne opstå, når skærmen blev genopbygget (for eksempel efter sprogskift), mens kortet skjulte smågader i byer."
+      "Rettede et lejlighedsvist nedbrud, som kunne opstå, når skærmen blev genopbygget (for eksempel efter sprogskift), mens kortet skjulte smågader i byer.",
+      "Fjernede batteriforbrug i baggrunden med strømbevidst turlogning, fjerner nu automatisk «Venter på GPS-position» så snart GPS-signalet er klar, forbedrede formuleringer på alle elleve sprog og rettede fejl i grupper, genoptagelse af ture og Companion på Android 10–11."
     ],
     "fi": [
       "Reittitiedot pysyvät nyt automaattisesti ajan tasalla. Aiemmin karttakorjaukset ja uudet tiet tulivat laitteelle vain ensimmäisellä latauskerralla. Nyt reittitiedot päivitetään automaattisesti, kun ne ovat yli kuukauden vanhoja ja uudempi versio on saatavilla – sekä maata päivitettäessä että huomaamatta taustalla verkossa suunniteltaessa. Nykyinen reitti käyttää olemassa olevia tietoja, ja seuraava saa uudemmat tiet.",
@@ -39,7 +43,8 @@
       "Aktiivisen reitin muuttaminen ajon aikana vaatii nyt selkeän Kyllä- tai Ei-vahvistuksen. Pysähdyksen poistaminen tai lisääminen, reittimuutosten käyttöönotto ja navigoinnin lopettaminen näyttävät isot, hanskoillakin helpot vahvistuspainikkeet, jottei vahinkokosketus muuta matkaasi.",
       "Yötila normaalilla kontrastilla on nyt silmille miellyttävämpi: pikkuteitä ja polkuja on hillitty, jotta ne eivät enää häikäise tai kilpaile pääteiden ja paikannimien kanssa. Korkea kontrasti pysyy yhtä kirkkaana kuin ennenkin, jos kaipaat maksimaalista näkyvyyttä.",
       "Hyvän sään lenkit rannikolla pysyvät nyt maalla eivätkä suuntaa avomerelle, eivätkä reitit enää hyppää veden yli saarelta toiselle, jos piste osuu mereen. Myös lauttojen määrä lasketaan nyt oikein reiteillä, jotka päättyvät katkaistuille teille.",
-      "Korjattiin satunnainen kaatuminen, joka saattoi tapahtua näkymän latautuessa uudelleen (esimerkiksi kielen vaihdon jälkeen) samalla kun kartta siivosi kaupunkien pikkukatuja."
+      "Korjattiin satunnainen kaatuminen, joka saattoi tapahtua näkymän latautuessa uudelleen (esimerkiksi kielen vaihdon jälkeen) samalla kun kartta siivosi kaupunkien pikkukatuja.",
+      "Taustan akunkulutus on poistettu virtaälykkäällä ajon tallennuksella, «Odotetaan GPS-sijaintia» -ilmoitus katoaa automaattisesti heti kun GPS löytyy, tekstejä on selkeytetty kaikilla yhdellätoista kielellä ja ryhmä-, jatkamis- sekä Companion-ongelmia Android 10–11:ssä on korjattu."
     ],
     "is": [
       "Leiðargögn haldast nú sjálfkrafa uppfærð. Áður bárust kortaleiðréttingar og nýir vegir aðeins í tækið í fyrsta sinn sem svæði var sótt. Nú uppfærast leiðargögn sjálfkrafa þegar þau eru orðin mánaðargömul og nýrri útgáfa er til – bæði þegar þú uppfærir land og hljóðlega í bakgrunni þegar þú skipuleggur á netinu. Ferðin sem þú ert að skipuleggja notar núverandi gögn og næsta ferð fær nýju vegina.",
@@ -47,7 +52,8 @@
       "Breytingar á virkri leið á meðan ekið er krefjast nú skýrs Já eða Nei áður en nokkru er breytt. Hvort sem þú fjarlægir eða bætir við viðkomustað, staðfestir leiðarbreytingar eða hættir leiðsögn birtast stórir, hanskavænir hnappar svo óvart snerting trufli aldrei ferðina.",
       "Næturstilling með venjulegri birtuskilgreiningu er nú þægilegri fyrir augun: smávegir og stígar hafa verið dempaðir svo þeir skíni ekki of sterkt né keppi við aðalvegi og örnefni. Mikil birtuskil haldast jafn skýr og áður ef þú vilt hámarks sýnileika.",
       "Góðviðrishringferðir við ströndina haldast nú á landi í stað þess að stefna út á opið haf, og hringferðir stökkva ekki lengur yfir sjó milli eyja ef punktur lendir í hafi. Ferjufjöldi á leiðum sem enda á einangruðum vegum er nú einnig talinn rétt.",
-      "Lagað var tilfallandi hrun sem gat orðið þegar skjárinn var endurhlaðinn (til dæmis eftir tungumálaskipti) á meðan kortið einfaldaði smágötur í þéttbýli."
+      "Lagað var tilfallandi hrun sem gat orðið þegar skjárinn var endurhlaðinn (til dæmis eftir tungumálaskipti) á meðan kortið einfaldaði smágötur í þéttbýli.",
+      "Losnaði við rafhlöðueyðslu í bakgrunni með orkusparandi akstursskráningu, skilaboðin um bið eftir GPS-staðsetningu hverfa nú sjálfkrafa um leið og merki næst, orðalag var bætt á öllum ellefu tungumálunum og villur lagaðar í hópum, áframhaldi ferða og Companion á Android 10–11."
     ],
     "de": [
       "Die Routing-Daten bleiben jetzt automatisch aktuell. Bisher kamen Kartenkorrekturen und neue Straßen nur beim ersten Herunterladen einer Region aufs Gerät. Jetzt werden Routing-Daten automatisch aktualisiert, sobald sie über einen Monat alt sind und eine neuere Version vorliegt – sowohl beim Aktualisieren eines Landes als auch still im Hintergrund bei der Online-Planung. Die aktuelle Tour nutzt die vorhandenen Daten, die nächste bereits die neuen Straßen.",
@@ -55,7 +61,8 @@
       "Änderungen an einer aktiven Route während der Fahrt erfordern jetzt ein klares Ja oder Nein. Beim Entfernen oder Hinzufügen von Stopps, beim Übernehmen von Routenänderungen und beim Beenden der Navigation erscheinen große, handschuhfreundliche Tasten, damit eine versehentliche Berührung deine Tour nicht verändert.",
       "Der Nachtmodus mit normalem Kontrast ist jetzt angenehmer für die Augen: Nebenstraßen und Wege sind dezenter gehalten, sodass sie nicht mehr grell hervorstechen oder Hauptstraßen und Ortsnamen überlagern. Der hohe Kontrast bleibt so kräftig wie gewohnt, wenn du maximale Sichtbarkeit bevorzugst.",
       "Schönwetter-Rundtouren an der Küste bleiben jetzt an Land, statt aufs offene Meer zu zeigen, und Rundtouren springen nicht mehr übers Wasser zwischen Inseln, wenn ein Punkt im Meer landet. Auch die Anzahl der Fähren auf Routen zu abgeschnittenen Straßen wird nun richtig gezählt.",
-      "Ein gelegentlicher Absturz beim Neuaufbau des Bildschirms (z. B. nach einem Sprachwechsel), während die Karte kleine Stadtstraßen ausblendete, wurde behoben."
+      "Ein gelegentlicher Absturz beim Neuaufbau des Bildschirms (z. B. nach einem Sprachwechsel), während die Karte kleine Stadtstraßen ausblendete, wurde behoben.",
+      "Hoher Akkuverbrauch im Hintergrund wurde durch strombewusste Fahrtenaufzeichnung behoben, der Hinweis «Warte auf GPS-Position» verschwindet nun automatisch bei GPS-Empfang, Formulierungen in allen elf Sprachen wurden verbessert und Fehler bei Gruppen, Fahrtfortsetzung sowie Companion unter Android 10–11 behoben."
     ],
     "es": [
       "Los datos de rutas ahora se mantienen actualizados automáticamente. Antes, las correcciones del mapa y las carreteras nuevas solo llegaban la primera vez que descargabas una zona. Ahora se actualizan en cuanto tienen más de un mes y hay una versión más reciente: tanto al actualizar un país como discretamente en segundo plano al planificar con conexión. La ruta actual usa los datos existentes y la siguiente ya incorpora las carreteras nuevas.",
@@ -63,7 +70,8 @@
       "Modificar una ruta activa mientras conduces ahora pide una confirmación clara de Sí o No antes de aplicar cambios. Quitar o añadir una parada, guardar cambios en la ruta o finalizar la navegación muestra botones grandes aptos para guantes, evitando toques accidentales en marcha.",
       "El modo nocturno con contraste normal es ahora más cómodo para la vista: las calles secundarias y los caminos se ven más suaves para que no deslumbren ni compitan con las carreteras principales y los nombres de lugar. El contraste alto sigue igual de intenso si prefieres la máxima visibilidad.",
       "Las rutas circulares con buen tiempo junto a la costa ahora se mantienen en tierra en lugar de apuntar a mar abierto, y ya no saltan sobre el agua entre islas si un punto cae en el mar. Además, el número de ferris se cuenta correctamente en rutas que terminan en calles aisladas.",
-      "Se corrigió un cierre ocasional al reconstruir la pantalla (por ejemplo, tras cambiar el idioma) mientras el mapa simplificaba las calles pequeñas en ciudad."
+      "Se corrigió un cierre ocasional al reconstruir la pantalla (por ejemplo, tras cambiar el idioma) mientras el mapa simplificaba las calles pequeñas en ciudad.",
+      "Se eliminó el consumo de batería en segundo plano gracias al registro consciente de alimentación, el aviso «Esperando posición GPS» desaparece automáticamente en cuanto hay señal, se pulieron los textos en los once idiomas y se corrigieron fallos en grupos, reanudación de viajes y Companion en Android 10–11."
     ],
     "fr": [
       "Les données de routage restent désormais à jour automatiquement. Auparavant, les corrections de carte et nouvelles routes n'arrivaient qu'au premier téléchargement d'une région. Elles sont maintenant actualisées dès qu'elles ont plus d'un mois et qu'une version plus récente existe : lors de la mise à jour d'un pays et discrètement en arrière-plan lors d'une planification en ligne. Le trajet en cours utilise les données existantes et le suivant profite des routes mises à jour.",
@@ -71,7 +79,8 @@
       "Toute modification d'un itinéraire actif en roulant demande désormais une confirmation claire Oui ou Non. Supprimer ou ajouter une étape, appliquer une modification d'itinéraire ou arrêter la navigation affiche de grands boutons adaptés aux gants afin qu'un appui involontaire ne perturbe jamais votre trajet.",
       "Le mode nuit en contraste normal est désormais plus reposant pour les yeux : les petites rues et les chemins sont atténués afin de ne plus éblouir ni concurrencer les grands axes et les noms de lieux. Le contraste élevé reste aussi marqué qu'avant si vous préférez une visibilité maximale.",
       "Les boucles par beau temps le long de la côte restent désormais sur la terre ferme au lieu de partir vers le large, et ne sautent plus au-dessus de l'eau entre deux îles si un point tombe en mer. Le nombre de ferries est également bien compté sur les trajets se terminant sur une route isolée.",
-      "Correction d'un plantage occasionnel lors du rechargement de l'écran (par exemple après un changement de langue) pendant que la carte allégeait l'affichage des petites rues en ville."
+      "Correction d'un plantage occasionnel lors du rechargement de l'écran (par exemple après un changement de langue) pendant que la carte allégeait l'affichage des petites rues en ville.",
+      "Suppression de la consommation de batterie en arrière-plan grâce à un enregistrement de trajet adapté à l'alimentation, disparition automatique du message « En attente de la position GPS » dès la réception du signal, textes affinés dans les onze langues et correctifs pour les groupes, la reprise de trajet et Companion sur Android 10–11."
     ],
     "nl": [
       "Routegegevens blijven nu automatisch up-to-date. Eerder kwamen kaartverbeteringen en nieuwe wegen alleen mee bij de eerste download van een regio. Nu worden ze automatisch ververst zodra ze ouder dan een maand zijn en er een nieuwere versie is – zowel bij het bijwerken van een land als stil op de achtergrond wanneer je online plant. De huidige rit gebruikt de bestaande gegevens en de volgende krijgt de bijgewerkte wegen.",
@@ -79,7 +88,8 @@
       "Wijzigingen aan een actieve route tijdens het rijden vragen nu eerst duidelijk om Ja of Nee. Een stop verwijderen of toevoegen, routewijzigingen toepassen of de navigatie stoppen toont grote, handschoenvriendelijke knoppen, zodat een onbedoelde aanraking je rit nooit verstoort.",
       "De nachtmodus met normaal contrast is nu rustiger voor de ogen: kleine wegen en paden zijn gedempt zodat ze niet meer fel oplichten of concurreren met hoofdwegen en plaatsnamen. Hoog contrast blijft net zo helder als voorheen als je maximale zichtbaarheid wilt.",
       "Mooiweer-rondritten langs de kust blijven nu aan land in plaats van de open zee op te sturen, en rondritten springen niet meer over water tussen eilanden als een punt in zee valt. Ook het aantal veerboten wordt nu goed geteld op routes die eindigen op afgesneden wegen.",
-      "Een incidentele crash verholpen die kon optreden bij het opnieuw opbouwen van het scherm (bijvoorbeeld na een taalwissel) terwijl de kaart kleine stadsstraten versimpelde."
+      "Een incidentele crash verholpen die kon optreden bij het opnieuw opbouwen van het scherm (bijvoorbeeld na een taalwissel) terwijl de kaart kleine stadsstraten versimpelde.",
+      "Batterijverbruik op de achtergrond verholpen door stroombewuste ritregistratie, de melding «Wachten op GPS-positie» verdwijnt nu automatisch zodra er een GPS-fix is, teksten in alle elf talen zijn verbeterd en problemen met groepen, rit hervatten en Companion op Android 10–11 zijn opgelost."
     ],
     "pl": [
       "Dane tras aktualizują się teraz automatycznie. Wcześniej poprawki mapy i nowe drogi trafiały na urządzenie tylko przy pierwszym pobraniu regionu. Teraz dane tras odświeżają się automatycznie, gdy mają ponad miesiąc i dostępna jest nowsza wersja – zarówno przy aktualizacji kraju, jak i po cichu w tle podczas planowania online. Bieżąca trasa korzysta z dotychczasowych danych, a kolejna już z nowszych dróg.",
@@ -87,7 +97,8 @@
       "Zmiany w aktywnej trasie podczas jazdy wymagają teraz wyraźnego potwierdzenia Tak lub Nie. Usunięcie lub dodanie przystanku, zatwierdzenie zmian trasy oraz zakończenie nawigacji wyświetlają duże przyciski wygodne w rękawicach, więc przypadkowe dotknięcie ekranu nie zakłóci podróży.",
       "Tryb nocny o normalnym kontraście jest teraz łagodniejszy dla oczu: boczne drogi i ścieżki zostały przyciemnione, dzięki czemu nie rażą i nie konkurują z głównymi trasami ani nazwami miejscowości. Wysoki kontrast pozostaje tak wyraźny jak dotąd, jeśli wolisz maksymalną widoczność.",
       "Pętle na dobrą pogodę wzdłuż wybrzeża trzymają się teraz lądu zamiast kierować na otwarte morze, a trasy nie przeskakują już nad wodą między wyspami, gdy punkt trafi w morze. Liczba promów na trasach kończących się na odciętych drogach jest teraz również poprawnie zliczana.",
-      "Naprawiono sporadyczne zamykanie aplikacji podczas odświeżania ekranu (np. po zmianie języka), gdy mapa upraszczała małe ulice w miastach."
+      "Naprawiono sporadyczne zamykanie aplikacji podczas odświeżania ekranu (np. po zmianie języka), gdy mapa upraszczała małe ulice w miastach.",
+      "Wyeliminowano zużycie baterii w tle dzięki rejestrowaniu przejazdów zależnemu od zasilania, komunikat «Oczekiwanie na pozycję GPS» znika automatycznie po złapaniu sygnału, dopracowano teksty we wszystkich jedenastu językach oraz poprawiono błędy w grupach, wznawianiu przejazdów i aplikacji Companion na Androidzie 10–11."
     ]
   },
   {

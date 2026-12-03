@@ -12,8 +12,8 @@ android {
     applicationId = "com.curveon.companion"
     minSdk = 29
     targetSdk = 36
-    versionCode = 13
-    versionName = "1.2.12"
+    versionCode = 14
+    versionName = "1.2.13"
   }
 
   signingConfigs {
