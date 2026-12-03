@@ -3,37 +3,38 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0a0d12">
+<meta name="theme-color" content="#f5f3ee">
 <title>Curveon – personvern</title>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="site.css">
 <style>
-  .policy { max-width:48rem; margin:0 auto; padding:3.5rem 24px 5rem; }
-  .policy h1 { font-size:clamp(2rem, 5vw, 2.8rem); line-height:1.08; letter-spacing:-.03em; margin:0 0 .8rem; text-align:left; }
-  .policy h2 { font-size:1.25rem; font-stretch:106%; letter-spacing:-.01em; margin:2.6rem 0 .6rem; color:var(--text); }
-  .policy p, .policy li { color:#c9d2db; }
-  .policy code { font-size:.88em; background:var(--surface); border:1px solid var(--border); border-radius:6px; padding:.05em .35em; }
-  .short { background:linear-gradient(160deg, rgba(240,123,34,.1), var(--surface) 55%); border:1px solid var(--border2); border-radius:16px; padding:1.1rem 1.3rem; }
-  .tablewrap { overflow-x:auto; border:1px solid var(--border); border-radius:14px; background:var(--surface); }
-  table { border-collapse:collapse; width:100%; min-width:34rem; font-size:.94rem; }
-  th, td { border-bottom:1px solid var(--border); padding:.7rem .8rem; text-align:left; vertical-align:top; }
+  .policy { max-width:48rem; margin:0 auto; padding:3.5rem clamp(20px, 4vw, 40px) 5rem; }
+  .policy h1 { font-size:clamp(1.9rem, 4.5vw, 2.6rem); font-weight:650; line-height:1.1; letter-spacing:-.025em; margin:0 0 .8rem; text-align:left; }
+  .policy h2 { font-size:1.25rem; font-weight:650; letter-spacing:-.015em; margin:2.6rem 0 .65rem; color:var(--ink); }
+  .policy p, .policy li { color:var(--ink-soft); }
+  .policy strong { color:var(--ink); }
+  .policy code { font-family:var(--mono); font-size:.86em; background:var(--paper-alt); border:1px solid var(--rule); border-radius:5px; padding:.06em .38em; color:var(--ink); }
+  .short { background:var(--card); border:1px solid var(--rule); border-left:3px solid var(--accent); border-radius:8px; padding:1.1rem 1.3rem; color:var(--ink) !important; }
+  .tablewrap { overflow-x:auto; border:1px solid var(--rule); border-radius:10px; background:var(--card); }
+  table { border-collapse:collapse; width:100%; min-width:34rem; font-size:.93rem; }
+  th, td { border-bottom:1px solid var(--rule); padding:.75rem .9rem; text-align:left; vertical-align:top; color:var(--ink-soft); }
   tr:last-child td { border-bottom:0; }
-  th { color:var(--muted); font-weight:600; font-size:.82rem; letter-spacing:.05em; text-transform:uppercase; background:var(--bg2); }
+  th { color:var(--ink-dim); font-family:var(--mono); font-weight:600; font-size:.76rem; letter-spacing:.05em; text-transform:uppercase; background:var(--paper-alt); }
   li { margin:.45rem 0; }
-  .muted { color:var(--muted) !important; }
+  .muted { color:var(--ink-dim) !important; }
   [hidden] { display:none !important; }
-  @media (max-width: 640px) { .policy { padding:2.4rem 16px 4rem; } }
+  @media (max-width: 640px) { .policy { padding:2.4rem 20px 4rem; } }
 </style>
 </head>
 <body>
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="index.html"><img src="icon-192.png" alt="" width="34" height="34">Curveon</a>
+    <a class="logo" href="index.html"><img src="icon-192.png" alt="" width="30" height="30">Curveon</a>
     <div class="spacer"></div>
     <div class="langs" role="group" aria-label="Språk / Language">
-      <button type="button" data-set="nb" aria-label="Norsk">NO</button><button type="button" data-set="en" aria-label="English">EN</button>
+      <button type="button" data-set="nb" aria-label="Norsk">NO</button><span class="sep" aria-hidden="true">/</span><button type="button" data-set="en" aria-label="English">EN</button>
     </div>
     <a class="btn primary small" href="index.html#last-ned"><span lang="nb">Last ned</span><span lang="en">Download</span></a>
   </div>
@@ -43,11 +44,11 @@
 
   <section lang="nb" data-lang="nb">
     <h1>Personvernerklæring for Curveon</h1>
-    <p class="muted">Gjelder fra [dato]. Erklæringen gjelder appene <strong>Curveon</strong> (<code>com.curveon.app</code>) og <strong>Curveon Companion</strong> (<code>com.curveon.companion</code>).</p>
+    <p class="muted">Gjelder fra 3. desember 2026. Erklæringen gjelder appene <strong>Curveon</strong> (<code>com.curveon.app</code>) og <strong>Curveon Companion</strong> (<code>com.curveon.companion</code>).</p>
 
     <p class="short"><strong>Kort fortalt:</strong> Curveon har ingen kontoer, ingen reklame og ingen analyse. Det appene leser på telefonen din, blir værende på dine egne enheter. Det som forlater dem, er forespørsler til nettbaserte kart- og søketjenester, og, hvis du velger å kjøre sammen med andre, krypterte meldinger via en reléserver vi driver. Reléet kan ikke lese innholdet.</p>
 
-    <p>Behandlingsansvarlig og kontakt: [navn], [e-postadresse].</p>
+    <p>Behandlingsansvarlig og kontakt: Atle Håvik, <a href="mailto:mail@curveon.no">mail@curveon.no</a>.</p>
 
     <h2>Hva appene bruker, og hvorfor</h2>
     <div class="tablewrap"><table>
@@ -66,19 +67,19 @@
     <p>Bare når du bruker disse funksjonene, og bare over kryptert forbindelse (HTTPS):</p>
     <ul>
       <li><strong>Stedssøk.</strong> Det du skriver og omtrentlig posisjon (så de nærmeste treffene kommer først) går til Photon (photon.komoot.io, Komoot) og, for norske stedsnavn og adresser, det du skriver til Kartverket (ws.geonorge.no). Tjenestene ser IP-adressen din, og Curveon rår ikke over hva de lagrer.</li>
+      <li><strong>Værvarsel.</strong> Når du planlegger en tur eller åpner «Hvor skal du?», spør Curveon MET Norway (api.met.no, Meteorologisk institutt) om varselet for stedene turen går gjennom. Det som sendes, er midten av en rute på omtrent 10 × 10 km, aldri din eksakte posisjon. Har nettbrettet ikke nett, gjør telefonen med Curveon Companion det samme for det. MET ser IP-adressen. Du kan slå det av i Innstillinger → Navigasjon → Vær.</li>
       <li><strong>Nettkart.</strong> Kartflisene kommer fra OpenFreeMap (tiles.openfreemap.org). De ser hvilket område du ser på og IP-adressen din.</li>
       <li><strong>Nedlasting av kart og veidata</strong> (Innstillinger): kartfiler fra Protomaps (build.protomaps.com) og rutedata fra BRouter (brouter.de); søkedata og fartsgrenser fra Curveons datalager på GitHub (github.com). Planlegger du en tur på nett uten nedlastet land, hentes bare rutedataene turen trenger. Tjenestene ser IP-adressen din og hvilke områder du ber om.</li>
-      <li><strong>Nye versjoner</strong> (bare utgaven fra GitHub): Curveon spør GitHub (api.github.com) om det finnes en ny versjon, og laster den ned derfra. GitHub ser IP-adressen din.</li>
     </ul>
     <p>Med nedlastede kart kan du kjøre helt uten nett.</p>
 
     <h2>Kjøregrupper og venner</h2>
     <p>Dette er valgfritt og er av til du selv legger til en venn eller starter en gruppe.</p>
     <ul>
-      <li><strong>Hva du deler:</strong> posisjon (bare mens du deler, og bare med den aktive gruppen), kallenavn, farge og profilbilde, ruter og delte turer, og SOS-varsel hvis du utløser det. Gruppens medlemmer ser dette.</li>
-      <li><strong>Ende-til-ende-kryptering:</strong> alt dette krypteres på enheten din med en nøkkel bare gruppens medlemmer har, før det sendes. Reléet kan ikke lese posisjoner, navn, bilder eller ruter.</li>
+      <li><strong>Hva du deler:</strong> posisjon (bare mens du deler – enten med den aktive gruppen eller med valgte venner du selv slår på deling for), kallenavn, farge og profilbilde, ruter og delte turer, og SOS-varsel hvis du utløser det. Gruppens medlemmer eller de valgte vennene ser dette.</li>
+      <li><strong>Ende-til-ende-kryptering:</strong> alt dette krypteres på enheten din med en nøkkel bare gruppens medlemmer eller vennen din har, før det sendes. Reléet kan ikke lese posisjoner, navn, bilder eller ruter.</li>
       <li><strong>Reléet</strong> (relay.curveon.no) drives av oss på en server hos netcup i Tyskland. Det videresender de krypterte meldingene. Det ser IP-adressen din når du kobler til (brukt til å begrense misbruk, ikke lagret i logg), gruppe- og deltaker-ID-er som ikke kan knyttes til deg som person, og størrelsen på og tidspunktet for meldingene.</li>
-      <li><strong>Hva reléet lagrer</strong> (kryptert): siste profil per deltaker, de siste rutene, endringer i delte turer, vennenes invitasjoner og et aktivt SOS-varsel (til det avbrytes, maks 12 timer). Posisjoner lagres aldri. Alt slettes automatisk etter 30 dager uten bruk.</li>
+      <li><strong>Hva reléet lagrer</strong> (kryptert): siste profil per deltaker, de siste rutene, endringer i delte turer, vennenes invitasjoner og et aktivt SOS-varsel (til det avbrytes, maks 12 timer). Siste posisjon holdes kryptert i minnet i inntil 30 minutter og skrives aldri til disk. Øvrig slettes automatisk etter 30 dager uten bruk.</li>
       <li><strong>Venner</strong> er private kanaler mellom to personer. Venneinvitasjoner går som kode eller QR-kode du selv gir videre.</li>
       <li><strong>Forlate og slette:</strong> du kan forlate en gruppe eller fjerne en venn når som helst. Det som ligger igjen på reléet, er krypterte data som utløper av seg selv. Kontakt oss hvis du vil ha dem fjernet tidligere.</li>
     </ul>
@@ -93,7 +94,7 @@
     <p>Vi selger eller deler ikke dataene dine, bruker dem ikke til reklame eller profilering, og bygger ingen profiler. Appene er ikke rettet mot barn.</p>
 
     <h2>Dine rettigheter og valg</h2>
-    <p>Du bestemmer hver tillatelse i Android-innstillingene, og appene sier hva som slutter å virke uten den. Vi har ingen personopplysninger om deg utenom det krypterte som ligger midlertidig på reléet, så det er lite å be om innsyn i. Du har rett til innsyn, retting og sletting etter personvernforordningen (GDPR), og kan klage til Datatilsynet. Ta kontakt på [e-postadresse].</p>
+    <p>Du bestemmer hver tillatelse i Android-innstillingene, og appene sier hva som slutter å virke uten den. Vi har ingen personopplysninger om deg utenom det krypterte som ligger midlertidig på reléet, så det er lite å be om innsyn i. Du har rett til innsyn, retting og sletting etter personvernforordningen (GDPR), og kan klage til Datatilsynet. Ta kontakt på <a href="mailto:mail@curveon.no">mail@curveon.no</a>.</p>
 
     <h2>Nettplanleggeren</h2>
     <p>Nettplanleggeren (relay.curveon.no/plan, også via curveon.no/plan) har ingen konto og ingen informasjonskapsler. Punktene du planlegger gjennom sendes til tjeneren vår for å finne veien; den svarer og lagrer ingenting, og ingenting om deg logges. Det du søker etter sendes til Photon (Komoot) og Kartverket, og et punkt du klikker på i kartet sendes til Photon for å få et navn. En tur du sender til Curveon krypteres i nettleseren med en nøkkel som bare nettleseren og appene som har skannet koden har; reléet tar vare på den, uleselig, i opptil 30 dager så appen kan hente den. Nøkkelen og listen over turer du har sendt lagres i nettleserens lokale lagring, og du kan slette dem med nettleserens nettstedsdata. Mens en telefon eller et nettbrett er koblet til siden, legger Curveon de planlagte turene (de 60 nyeste) kryptert på reléet på samme måte, så siden kan vise dem; avslutter du økten under Planlagte → Fra nettet, stopper det.</p>
@@ -107,11 +108,11 @@
 
   <section lang="en" data-lang="en" hidden>
     <h1>Curveon privacy policy</h1>
-    <p class="muted">Effective [date]. This policy covers the apps <strong>Curveon</strong> (<code>com.curveon.app</code>) and <strong>Curveon Companion</strong> (<code>com.curveon.companion</code>).</p>
+    <p class="muted">Effective 3 December 2026. This policy covers the apps <strong>Curveon</strong> (<code>com.curveon.app</code>) and <strong>Curveon Companion</strong> (<code>com.curveon.companion</code>).</p>
 
     <p class="short"><strong>In short:</strong> Curveon has no accounts, no advertising and no analytics. What the apps read on your phone stays on your own devices. What leaves them is requests to online map and search services and, if you choose to ride with others, encrypted messages through a relay server we run. The relay cannot read the content.</p>
 
-    <p>Controller and contact: [name], [email address].</p>
+    <p>Controller and contact: Atle Håvik, <a href="mailto:mail@curveon.no">mail@curveon.no</a>.</p>
 
     <h2>What the apps use, and why</h2>
     <div class="tablewrap"><table>
@@ -130,19 +131,19 @@
     <p>Only when you use these functions, and only over an encrypted connection (HTTPS):</p>
     <ul>
       <li><strong>Place search.</strong> What you type, and your approximate position (so the nearest results come first), go to Photon (photon.komoot.io, Komoot) and, for Norwegian place names and addresses, what you type goes to Kartverket (ws.geonorge.no). These services see your IP address, and Curveon does not control what they keep.</li>
+      <li><strong>Weather forecast.</strong> When you plan a trip or open Where to?, Curveon asks MET Norway (api.met.no, the Norwegian Meteorological Institute) for the forecast for the places the trip goes through. What is sent is the middle of a square of about 10 × 10 km, never your exact position. If the tablet has no internet, the phone with Curveon Companion does the same for it. MET sees the IP address. You can switch it off in Settings → Navigation → Weather.</li>
       <li><strong>Online map.</strong> The map tiles come from OpenFreeMap (tiles.openfreemap.org). They see which area you look at and your IP address.</li>
       <li><strong>Downloads of maps and road data</strong> (Settings): map files from Protomaps (build.protomaps.com) and routing data from BRouter (brouter.de); search data and speed limits from Curveon's data repository on GitHub (github.com). If you plan a trip online without a downloaded country, only the routing data that trip needs is fetched. These services see your IP address and which regions you ask for.</li>
-      <li><strong>New versions</strong> (only the edition from GitHub): Curveon asks GitHub (api.github.com) whether a new version is out, and downloads it from there. GitHub sees your IP address.</li>
     </ul>
     <p>With downloaded maps you can ride fully offline.</p>
 
     <h2>Riding groups and friends</h2>
     <p>This is optional and off until you add a friend or start a group.</p>
     <ul>
-      <li><strong>What you share:</strong> your position (only while sharing, and only with the active group), nickname, colour and profile picture, routes and shared trips, and an SOS alert if you trigger one. The group's members see this.</li>
-      <li><strong>End-to-end encrypted:</strong> all of this is encrypted on your device with a key only the group's members hold, before it is sent. The relay cannot read positions, names, pictures or routes.</li>
+      <li><strong>What you share:</strong> your position (only while sharing — either with the active group or with selected friends you explicitly enable sharing for), nickname, colour and profile picture, routes and shared trips, and an SOS alert if you trigger one. The group's members or selected friends see this.</li>
+      <li><strong>End-to-end encrypted:</strong> all of this is encrypted on your device with a key only the group's members or your friend hold, before it is sent. The relay cannot read positions, names, pictures or routes.</li>
       <li><strong>The relay</strong> (relay.curveon.no) is run by us on a server at netcup in Germany. It forwards the encrypted messages. It sees your IP address when you connect (used to limit abuse, not kept in a log), group and participant IDs that cannot be tied to you as a person, and the size and timing of messages.</li>
-      <li><strong>What the relay stores</strong> (encrypted): the latest profile per participant, the latest routes, changes to shared trips, friends' invitations and an active SOS alert (until cancelled, at most 12 hours). Positions are never stored. Everything is deleted automatically after 30 days of inactivity.</li>
+      <li><strong>What the relay stores</strong> (encrypted): the latest profile per participant, the latest routes, changes to shared trips, friends' invitations and an active SOS alert (until cancelled, at most 12 hours). The latest position is held encrypted in memory for up to 30 minutes and is never written to disk. Everything else is deleted automatically after 30 days of inactivity.</li>
       <li><strong>Friends</strong> are private channels between two people. Friend invitations travel as a code or QR code you hand over yourself.</li>
       <li><strong>Leaving and deleting:</strong> you can leave a group or remove a friend at any time. What is left on the relay is encrypted and expires by itself. Contact us if you want it removed sooner.</li>
     </ul>
@@ -157,7 +158,7 @@
     <p>We do not sell or share your data, do not use it for advertising or profiling, and do not build profiles. The apps are not aimed at children.</p>
 
     <h2>Your rights and choices</h2>
-    <p>You decide each permission in Android's settings, and the apps tell you what stops working without it. We hold no personal data about you apart from the encrypted data kept temporarily on the relay, so there is little to request access to. You have the right to access, correction and deletion under the GDPR, and to complain to the Norwegian Data Protection Authority (Datatilsynet). Contact [email address].</p>
+    <p>You decide each permission in Android's settings, and the apps tell you what stops working without it. We hold no personal data about you apart from the encrypted data kept temporarily on the relay, so there is little to request access to. You have the right to access, correction and deletion under the GDPR, and to complain to the Norwegian Data Protection Authority (Datatilsynet). Contact <a href="mailto:mail@curveon.no">mail@curveon.no</a>.</p>
 
     <h2>The web planner</h2>
     <p>The web planner (relay.curveon.no/plan, also reached from curveon.no/plan) has no account and no cookies. The points you plan through go to our server to work out the road; it answers and keeps nothing, and nothing about you is logged. What you search for goes to Photon (Komoot) and Kartverket, and a point you click on the map goes to Photon to be named. A trip you send to Curveon is encrypted in your browser with a key that only the browser and the apps that scanned its code have; the relay keeps it, unreadable, for up to 30 days so the app can fetch it. The key and the list of trips you sent are kept in your browser's local storage, and you can clear them with the browser's site data. While a phone or tablet is connected to the page, Curveon keeps its planned trips there (the newest 60) encrypted on the relay the same way, so the page can show them; ending the session under Planned → From the web stops it.</p>
