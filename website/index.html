@@ -3,827 +3,316 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Curveon – motorsykkelnavigasjon for svingete veier</title>
+<title>Curveon – motorsykkelnavigasjon for Android</title>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-<meta name="description" content="Motorsykkelnavigasjon for svingete veier som virker uten dekning. / Motorcycle navigation for curvy roads that works offline.">
+<meta name="description" content="Motorsykkelnavigasjon for Android med svingete rutevalg og kart som virker uten dekning. / Motorcycle navigation for Android with curvy routing and offline maps.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Curveon">
-<meta property="og:description" content="Motorsykkelnavigasjon for svingete veier som virker uten dekning. / Motorcycle navigation for curvy roads that works offline.">
+<meta property="og:description" content="Motorsykkelnavigasjon for Android med svingete rutevalg og kart som virker uten dekning. / Motorcycle navigation for Android with curvy routing and offline maps.">
 <meta property="og:url" content="https://curveon.no/">
 <meta property="og:image" content="https://curveon.no/social-preview.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#f5f3ee">
+<meta name="theme-color" content="#fafaf8">
 <link rel="stylesheet" href="site.css">
 </head>
 <body>
 
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="#"><img src="icon-192.png" alt="" width="30" height="30">Curveon</a>
-    <nav class="links" aria-label="Hovedmeny / Main navigation">
-      <a href="#rutevalg"><span lang="nb">Funksjoner</span><span lang="en">Features</span></a>
-      <a href="#planlegging"><span lang="nb">Planlegging</span><span lang="en">Planning</span></a>
+    <a class="logo" href="#"><img src="icon-192.png" alt="" width="26" height="26">Curveon</a>
+    <nav class="links" aria-label="Meny / Navigation">
+      <a href="#rutevalg"><span lang="nb">Rutevalg</span><span lang="en">Routing</span></a>
       <a href="#oppsett"><span lang="nb">Oppsett</span><span lang="en">Setup</span></a>
+      <a href="#planlegging"><span lang="nb">Planlegging</span><span lang="en">Planning</span></a>
+      <a href="#last-ned"><span lang="nb">Last ned</span><span lang="en">Download</span></a>
       <a href="#sporsmal"><span lang="nb">Spørsmål</span><span lang="en">FAQ</span></a>
     </nav>
     <div class="spacer"></div>
     <div class="langs" role="group" aria-label="Språk / Language">
       <button type="button" data-set="nb" aria-label="Norsk">NO</button><span class="sep" aria-hidden="true">/</span><button type="button" data-set="en" aria-label="English">EN</button>
     </div>
-    <a class="btn primary small" href="#last-ned"><span lang="nb">Last ned</span><span lang="en">Download</span></a>
   </div>
 </header>
 
 <main>
-  <!-- Hero -->
-  <div class="hero">
-    <svg class="topo" viewBox="0 0 1440 620" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <g fill="none" stroke="currentColor" stroke-width="1.2">
-        <path d="M-80 120 C 160 80, 290 220, 560 190 S 940 40, 1210 120 S 1440 220, 1540 160"/>
-        <path d="M-80 175 C 180 140, 320 275, 585 240 S 955 95, 1220 175 S 1430 280, 1540 225"/>
-        <path d="M-80 235 C 210 205, 360 335, 620 295 S 980 155, 1235 235 S 1440 345, 1540 290"/>
-        <path d="M-80 305 C 240 280, 410 405, 670 355 S 1020 220, 1265 305 S 1450 420, 1540 365"/>
-        <path d="M-80 390 C 260 365, 455 480, 725 425 S 1070 300, 1310 385 S 1470 495, 1540 445"/>
-        <path d="M120 -40 C 310 55, 470 90, 700 45 S 1060 -20, 1340 50"/>
-      </g>
-    </svg>
-
+  <div class="intro">
     <div class="wrap">
-      <div class="hero-top">
-        <div>
-          <span class="eyebrow"><span lang="nb">Motorsykkelnavigasjon · Android</span><span lang="en">Motorcycle navigation · Android</span></span>
-          <h1>
-            <span lang="nb">Finn de svingete veiene.<br>Også uten dekning.</span>
-            <span lang="en">Find the curvy roads.<br>Even without a signal.</span>
-          </h1>
-        </div>
-        <div class="hero-side">
-          <p class="lead">
-            <span lang="nb">Curveon gjør telefonen din, eller et nettbrett på styret, til et ryddig dashbord for turen – med kart, ruter, musikk, meldinger og samtaler på én skjerm.</span>
-            <span lang="en">Curveon turns your phone, or a tablet on the handlebars, into a clear dashboard for the ride — maps, routes, music, messages and calls on one screen.</span>
-          </p>
-          <div class="cta">
-            <a class="btn accent" href="https://github.com/atlehavik/curveon/releases/latest">
-              <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
-              <span lang="nb">Last ned for Android</span><span lang="en">Download for Android</span>
-            </a>
-            <a class="btn outline" href="/plan/">
-              <span lang="nb">Planlegg på nett</span><span lang="en">Plan on the web</span>
-              <span aria-hidden="true">→</span>
-            </a>
-          </div>
-          <p class="fine"><span lang="nb">Android 10 eller nyere · Telefon eller nettbrett · 11 språk</span><span lang="en">Android 10 or newer · Phone or tablet · 11 languages</span></p>
-        </div>
+      <p class="meta-line">
+        <span lang="nb">Android 10 eller nyere · telefon eller nettbrett · 11 språk · åpen kildekode (MIT)</span>
+        <span lang="en">Android 10 or newer · phone or tablet · 11 languages · open source (MIT)</span>
+      </p>
+      <h1>
+        <span lang="nb">Motorsykkelnavigasjon for svingete veier, også uten dekning.</span>
+        <span lang="en">Motorcycle navigation for curvy roads, offline and online.</span>
+      </h1>
+      <p class="lead">
+        <span lang="nb">Curveon kjører på telefonen din eller på et Android-nettbrett på styret. Appen samler kart, rutevalg, musikk, meldinger og samtaler på én skjerm – uten konto, reklame eller sporing.</span>
+        <span lang="en">Curveon runs on your phone or an Android tablet on the handlebars. It puts maps, routing, music, messages and calls on one screen — with no account, ads or tracking.</span>
+      </p>
+      <div class="actions">
+        <a class="btn primary" href="#last-ned"><span lang="nb">Last ned for Android</span><span lang="en">Download for Android</span></a>
+        <a class="btn outline" href="/plan/"><span lang="nb">Nettplanlegger</span><span lang="en">Web planner</span> →</a>
+        <a class="text-link" href="https://github.com/atlehavik/curveon"><span lang="nb">Kildekode på GitHub</span><span lang="en">Source on GitHub</span></a>
       </div>
 
-      <div class="stage">
-        <div class="stage-grid" aria-hidden="true"></div>
+      <figure class="hero-frame">
         <img src="img/hero.webp" width="1600" height="790" fetchpriority="high"
-             data-alt-nb="Curveon på et nettbrett og en telefon: kart med navigasjon, melding, musikk og turtall"
-             data-alt-en="Curveon on a tablet and a phone: map with navigation, a message, music and a rev counter"
-             alt="Curveon på et nettbrett og en telefon: kart med navigasjon, melding, musikk og turtall">
-        <div class="stage-cap">
-          <span>
-            <span lang="nb">Nettbrett i nattmodus og telefon i dagmodus – kart, svingvarsel, melding, musikk og motordata.</span>
-            <span lang="en">Tablet in night colours and phone in day colours — map, turn card, messages, music and engine data.</span>
-          </span>
-          <span class="coord">Fv4856 · Haugalandet</span>
-        </div>
-      </div>
-
-      <div class="facts">
-        <ul class="facts-list">
-          <li>
-            <strong><span lang="nb">Virker uten nett</span><span lang="en">Works offline</span></strong>
-            <span><span lang="nb">Last ned landene du kjører i én gang. Kart, ruting og søk ligger lokalt.</span><span lang="en">Download the countries you ride in once. Maps, routing and search stay local.</span></span>
-          </li>
-          <li>
-            <strong><span lang="nb">Ingen konto</span><span lang="en">No account</span></strong>
-            <span><span lang="nb">Ingen innlogging, ingen reklame og ingen sporing av hvor du kjører.</span><span lang="en">No sign-in, no ads and no tracking of where you ride.</span></span>
-          </li>
-          <li>
-            <strong><span lang="nb">Åpen kildekode</span><span lang="en">Open source</span></strong>
-            <span><span lang="nb">Bygget på åpne kartdata og MIT-lisens. Kildekoden ligger åpent på GitHub.</span><span lang="en">Built on open map data under the MIT licence. Source code is on GitHub.</span></span>
-          </li>
-          <li>
-            <strong><span lang="nb">Mobil eller nettbrett</span><span lang="en">Phone or tablet</span></strong>
-            <span><span lang="nb">Bruk telefonen rett på styret, eller et eget nettbrett med mobilen i lommen.</span><span lang="en">Use your phone straight on the bars, or a tablet with your phone in your pocket.</span></span>
-          </li>
-        </ul>
-      </div>
+             data-alt-nb="Curveon på nettbrett i nattmodus og telefon i dagmodus"
+             data-alt-en="Curveon on a tablet in night mode and a phone in day mode"
+             alt="Curveon på nettbrett i nattmodus og telefon i dagmodus">
+        <figcaption>
+          <span lang="nb">Curveon på nettbrett i nattmodus (til venstre) og på telefon i dagmodus (til høyre).</span>
+          <span lang="en">Curveon on a tablet in night colours (left) and on a phone in day colours (right).</span>
+        </figcaption>
+      </figure>
     </div>
   </div>
 
-  <!-- 01 · Route choice -->
-  <section id="rutevalg" class="band">
+  <!-- Routing -->
+  <section id="rutevalg" class="sec">
     <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <span class="sec-num">01 / <span lang="nb">Rutevalg</span><span lang="en">Route choice</span></span>
-          <h2><span lang="nb">Velg hvor svingete du vil kjøre</span><span lang="en">Choose how curvy you want to ride</span></h2>
-        </div>
-        <p class="sec-sub">
-          <span lang="nb">Søk opp et mål, så viser Curveon tre forslag side om side med lengde, kjøretid og svinggrad. Da ser du med en gang hva omveien koster deg.</span>
-          <span lang="en">Search for a destination and Curveon shows three routes side by side with distance, time and curviness, so you see straight away what the detour costs.</span>
-        </p>
-      </div>
-
-      <div class="curves reveal">
-        <div class="curve">
-          <svg viewBox="0 0 180 44" aria-hidden="true"><path d="M4 34 C 52 30, 110 18, 176 10"/></svg>
-          <h3><span lang="nb">Raskest</span><span lang="en">Fastest</span></h3>
-          <p><span lang="nb">Frem på kortest tid når det er målet som teller.</span><span lang="en">The quickest way there when the destination is what counts.</span></p>
-        </div>
-        <div class="curve mid">
-          <svg viewBox="0 0 180 44" aria-hidden="true"><path d="M4 32 C 30 32, 34 10, 62 10 S 94 34, 122 34 S 154 12, 176 12"/></svg>
-          <h3><span lang="nb">Svingete</span><span lang="en">Curvy</span></h3>
-          <p><span lang="nb">Tar gjerne en liten omvei for de gode MC-veiene.</span><span lang="en">Happy to take a small detour for the best riding roads.</span></p>
-        </div>
-        <div class="curve max">
-          <svg viewBox="0 0 180 44" aria-hidden="true"><path d="M4 30 C 14 30, 16 8, 28 8 S 42 36, 54 36 S 68 8, 80 8 S 94 36, 106 36 S 120 8, 132 8 S 146 36, 158 36 S 168 14, 176 14"/></svg>
-          <h3><span lang="nb">Supersvingete</span><span lang="en">Super curvy</span></h3>
-          <p><span lang="nb">Svingene først, kjøretiden etterpå.</span><span lang="en">Curves first, travel time second.</span></p>
-        </div>
-      </div>
-
-      <figure class="shot shot-wide reveal">
-        <div class="bezel">
-          <img loading="lazy" src="img/route-preview.webp" width="1280" height="720"
-               data-alt-nb="Ruteforhåndsvisning med Raskest, Svingete og Supersvingete"
-               data-alt-en="Route preview with Fastest, Curvy and Super curvy"
-               alt="Ruteforhåndsvisning med Raskest, Svingete og Supersvingete">
-        </div>
+      <h2><span lang="nb">Rutevalg</span><span lang="en">Routing</span></h2>
+      <p class="prose">
+        <span lang="nb">Når du søker opp et sted, viser Curveon tre forslag side om side: <strong>Raskest</strong>, <strong>Svingete</strong> og <strong>Supersvingete</strong>, med lengde, kjøretid og ankomsttid. Under forslagene kan du skru av grus (kun asfalt), ferger eller motorvei, og rutene regnes om med én gang.</span>
+        <span lang="en">Search for a place and Curveon shows three routes side by side: <strong>Fastest</strong>, <strong>Curvy</strong> and <strong>Super curvy</strong>, with distance, riding time and arrival time. Right underneath you can switch to tarmac only, or skip ferries and motorways, and the options update in place.</span>
+      </p>
+      <figure class="shot">
+        <img loading="lazy" src="img/route-preview.webp" width="1280" height="720"
+             data-alt-nb="Ruteforhåndsvisning til Røldal med Raskest, Svingete og Supersvingete"
+             data-alt-en="Route preview to Røldal with Fastest, Curvy and Super curvy"
+             alt="Ruteforhåndsvisning til Røldal med Raskest, Svingete og Supersvingete">
         <figcaption>
-          <span lang="nb">Forhåndsvisning til Røldal: Raskest, Svingete og Supersvingete side om side, med valg for kun asfalt, ferger og motorvei rett under.</span>
-          <span lang="en">Preview to Røldal: Fastest, Curvy and Super curvy side by side, with tarmac-only, ferry and motorway toggles right underneath.</span>
+          <span lang="nb">Forhåndsvisning til Røldal med tre svinggrader og valg for asfalt, ferger og motorvei.</span>
+          <span lang="en">Preview to Røldal showing all three curviness options alongside surface, ferry and motorway toggles.</span>
         </figcaption>
       </figure>
     </div>
   </section>
 
-  <!-- 02 · On the road & Offline (Dark asphalt band) -->
-  <section class="band asphalt">
+  <!-- On the road & offline -->
+  <section class="sec">
     <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <span class="sec-num">02 / <span lang="nb">På veien</span><span lang="en">On the road</span></span>
-          <h2><span lang="nb">Laget for hansker, sollys og dårlig dekning</span><span lang="en">Made for gloves, sunlight and no signal</span></h2>
-        </div>
-        <p class="sec-sub">
-          <span lang="nb">Store flater som er enkle å lese i fart, og farger som bytter automatisk mellom dag og natt etter solen der du er.</span>
-          <span lang="en">Large controls that stay readable at a glance, and map colours that switch automatically between day and night with sunset and sunrise.</span>
-        </p>
-      </div>
+      <h2><span lang="nb">Under kjøring og uten nett</span><span lang="en">On the road and offline</span></h2>
+      <p class="prose">
+        <span lang="nb">Last ned landene du kjører i én gang over wifi. Hvert land inneholder kart, ruting og stedssøk, så du trenger ikke mobildekning på fjellet, i tunneler eller i utlandet.</span>
+        <span lang="en">Download the countries you ride in once over Wi-Fi. Each country includes maps, routing and place search, so you do not need mobile data in the mountains, in tunnels or abroad.</span>
+      </p>
+      <ul class="facts-inline">
+        <li><span lang="nb"><strong>Kart og varsler:</strong> neste sving med veinummer, fart ved siden av fartsgrensen, fotoboksvarsel og vikepliktskilt før kryss i Norge.</span><span lang="en"><strong>Map and alerts:</strong> next turn with road numbers, speed next to the speed limit, speed camera alerts, and give way signs before junctions in Norway.</span></li>
+        <li><span lang="nb"><strong>Tunneler:</strong> posisjonen følger veien videre når GPS-signalet faller ut.</span><span lang="en"><strong>Tunnels:</strong> your position keeps moving along the road when GPS drops out.</span></li>
+        <li><span lang="nb"><strong>Dag- og nattfarger:</strong> kan bytte automatisk etter soloppgang og solnedgang der du er.</span><span lang="en"><strong>Day and night colours:</strong> can switch automatically with sunrise and sunset where you are.</span></li>
+        <li><span lang="nb"><strong>Lyd og styreknapper:</strong> lydsignaler eller oppleste svinganvisninger i hjelmen, og støtte for Bluetooth-fjernkontroller som DMD, Thork, Carpe Iter og BarButtons.</span><span lang="en"><strong>Audio and handlebar remotes:</strong> soft tones or spoken guidance in your helmet, plus support for Bluetooth remotes such as DMD, Thork, Carpe Iter and BarButtons.</span></li>
+      </ul>
 
-      <div class="road-rows">
-        <div class="road-row reveal">
-          <figure class="shot">
-            <div class="bezel">
-              <img loading="lazy" src="img/ride-dashboard.webp" width="1280" height="720"
-                   data-alt-nb="Dashbordet under kjøring: svingkort, fartsgrense, turtall, melding og musikk"
-                   data-alt-en="The dashboard while riding: turn card, speed limit, revs, a message and music"
-                   alt="Dashbordet under kjøring: svingkort, fartsgrense, turtall, melding og musikk">
-            </div>
-            <figcaption>
-              <span lang="nb">Dashbordvisning i nattfarger med kart, turtall, siste melding og musikkstyring.</span>
-              <span lang="en">Dashboard layout in night colours with map, rev counter, latest message and music controls.</span>
-            </figcaption>
-          </figure>
-          <div class="road-copy">
-            <h3><span lang="nb">Det viktigste samlet på én skjerm</span><span lang="en">What matters, on one screen</span></h3>
-            <p>
-              <span lang="nb">Store knapper du treffer med kjørehansker på, og tydelige tall uten rot rundt kartet.</span>
-              <span lang="en">Big buttons you can hit with riding gloves on, and clear numbers without clutter around the map.</span>
-            </p>
-            <ul class="plain-list">
-              <li><span lang="nb">Neste sving med veinummer, og farten din rett ved siden av fartsgrensen</span><span lang="en">Next turn with road numbers, and your speed right beside the speed limit</span></li>
-              <li><span lang="nb">Varsel om fotoboks, og vikepliktskilt før kryss i Norge</span><span lang="en">Speed camera alerts, plus give way signs before junctions in Norway</span></li>
-              <li><span lang="nb">Musikk og meldinger ved siden av kartet – svar med stemmen gjennom headsettet</span><span lang="en">Music and messages beside the map — reply by voice through your headset</span></li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="road-row reverse reveal">
-          <figure class="shot">
-            <div class="bezel">
-              <img loading="lazy" src="img/full-map-day.webp" width="1280" height="720"
-                   data-alt-nb="Fullskjermskart i dagfarger under navigasjon"
-                   data-alt-en="Full-screen map in day colours while navigating"
-                   alt="Fullskjermskart i dagfarger under navigasjon">
-            </div>
-            <figcaption>
-              <span lang="nb">Ett trykk gir fullskjermskart – her i dagfarger med tydelig kontrast i sollys.</span>
-              <span lang="en">One tap switches to the full-screen map — shown here in high-contrast day colours.</span>
-            </figcaption>
-          </figure>
-          <div class="road-copy">
-            <h3><span lang="nb">Fjellet, tunnelen og utlandet</span><span lang="en">Mountains, tunnels and abroad</span></h3>
-            <p>
-              <span lang="nb">Når landene du kjører i er lastet ned, trenger du verken mobildata eller dekning underveis.</span>
-              <span lang="en">Once the countries you ride in are downloaded, you need neither mobile data nor signal along the way.</span>
-            </p>
-            <ul class="plain-list">
-              <li><span lang="nb">Søk etter steder, adresser, bensin, kafeer og utsiktspunkter uten nett</span><span lang="en">Search places, addresses, fuel, cafés and viewpoints offline</span></li>
-              <li><span lang="nb">Posisjonen følger veien videre når GPS-en faller ut i tunneler</span><span lang="en">Your position keeps moving along the road when GPS drops in tunnels</span></li>
-              <li><span lang="nb">Dag- og nattmodus skifter automatisk etter soloppgang og solnedgang</span><span lang="en">Day and night colours switch automatically at sunrise and sunset</span></li>
-            </ul>
-          </div>
-        </div>
+      <div class="two-shots">
+        <figure class="shot">
+          <img loading="lazy" src="img/ride-dashboard.webp" width="1280" height="720"
+               data-alt-nb="Dashbord under kjøring i nattmodus med kart, turtall, melding og musikk"
+               data-alt-en="Riding dashboard in night mode with map, RPM, message and music"
+               alt="Dashbord under kjøring i nattmodus med kart, turtall, melding og musikk">
+          <figcaption><span lang="nb">Dashbord i nattmodus med kart, turtall (OBD2), melding og musikk.</span><span lang="en">Dashboard in night colours with map, RPM (OBD2), message and music.</span></figcaption>
+        </figure>
+        <figure class="shot">
+          <img loading="lazy" src="img/full-map-day.webp" width="1280" height="720"
+               data-alt-nb="Fullskjermskart i dagmodus under navigasjon"
+               data-alt-en="Full-screen map in day colours while navigating"
+               alt="Fullskjermskart i dagmodus under navigasjon">
+          <figcaption><span lang="nb">Fullskjermskart i dagmodus – byttes med ett trykk.</span><span lang="en">Full-screen map in day colours — one tap to toggle.</span></figcaption>
+        </figure>
       </div>
     </div>
   </section>
 
-  <!-- 03 · Planning, roundtrips & web planner -->
-  <section id="planlegging" class="band">
+  <!-- Setup: phone vs tablet + companion -->
+  <section id="oppsett" class="sec">
     <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <span class="sec-num">03 / <span lang="nb">Planlegging</span><span lang="en">Planning</span></span>
-          <h2><span lang="nb">Form turen som du vil</span><span lang="en">Shape the route your way</span></h2>
-        </div>
-        <p class="sec-sub">
-          <span lang="nb">Dra linjen innom veien du vil kjøre, tegn en rundtur på sparket, eller planlegg hjemme på PC-en før du drar.</span>
-          <span lang="en">Drag the line onto a road you want to ride, draw a roundtrip on the spot, or plan at home on your computer before you leave.</span>
-        </p>
-      </div>
+      <h2><span lang="nb">Telefon på styret, eller nettbrett + Companion</span><span lang="en">Phone on the bars, or tablet + Companion</span></h2>
+      <p class="prose">
+        <span lang="nb">Du kan bruke Curveon rett på telefonen du allerede har. Hvis du heller vil ha et eget Android-nettbrett på styret og la telefonen ligge tørt i lommen, installerer du <strong>Curveon Companion</strong> på telefonen. Da snakker telefonen med både hjelmintercomen og nettbrettet over Bluetooth:</span>
+        <span lang="en">You can run Curveon straight on the phone you ride with. If you prefer a dedicated Android tablet on the handlebars while your phone stays dry in your pocket, install <strong>Curveon Companion</strong> on your phone. The phone then connects to both your helmet intercom and the tablet over Bluetooth:</span>
+      </p>
 
-      <div class="plan-grid reveal">
-        <div class="plan-card">
-          <figure class="shot">
-            <div class="bezel">
-              <img loading="lazy" src="img/edit-on-map.webp" width="1280" height="720"
-                   data-alt-nb="En rute som endres ved å dra den på kartet"
-                   data-alt-en="Editing a route by dragging it on the map"
-                   alt="En rute som endres ved å dra den på kartet">
-            </div>
-          </figure>
-          <h3><span lang="nb">Dra ruten på kartet</span><span lang="en">Drag the route on the map</span></h3>
-          <p>
-            <span lang="nb">Dra linjen over på en annen vei, flytt et stopp eller legg til et punkt. Curveon regner om mens du drar.</span>
-            <span lang="en">Drag the line onto another road, move a stop or add a point. Curveon reroutes as you go.</span>
-          </p>
-          <ul class="plain-list">
-            <li><span lang="nb">Kun asfalt, eller uten ferger og motorveier, med ett trykk</span><span lang="en">Tarmac only, or skip ferries and motorways, in one tap</span></li>
-            <li><span lang="nb">Kjør hvilket som helst GPX-spor – også motsatt vei</span><span lang="en">Ride any GPX track — forward or in reverse</span></li>
-            <li><span lang="nb">Lagre turer til senere i mapper som «Sommertur»</span><span lang="en">Save trips for later in groups like “Summer tour”</span></li>
-          </ul>
+      <div class="diagram" aria-label="Samspill mellom hjelmintercom, telefon i lommen og nettbrett på styret / Connection between helmet intercom, phone in pocket and tablet on bars">
+        <div class="d-node">
+          <strong><span lang="nb">Hjelm-intercom</span><span lang="en">Helmet intercom</span></strong>
+          <span><span lang="nb">Spiller musikk og samtaler. Tar imot stemmesvar.</span><span lang="en">Plays music and calls. Captures voice replies.</span></span>
         </div>
-
-        <div class="plan-card">
-          <figure class="shot">
-            <div class="bezel">
-              <img loading="lazy" src="img/roundtrip.webp" width="1280" height="720"
-                   data-alt-nb="En rundtur tegnet på kartet"
-                   data-alt-en="A roundtrip drawn on the map"
-                   alt="En rundtur tegnet på kartet">
-            </div>
-          </figure>
-          <h3><span lang="nb">Tegn en rundtur</span><span lang="en">Draw a roundtrip</span></h3>
-          <p>
-            <span lang="nb">Usikker på hvor du skal kjøre? Tegn et område på kartet med fingeren, så setter Curveon sammen en runde tilbake til start uten å kjøre samme vei to ganger.</span>
-            <span lang="en">Not sure where to ride? Circle an area on the map with your finger and Curveon puts together a loop back to the start without repeating roads.</span>
-          </p>
-          <ul class="plain-list">
-            <li><span lang="nb">Velg mellom Raskest, Svingete og Supersvingete også for rundturen</span><span lang="en">Pick Fastest, Curvy or Super curvy for the loop too</span></li>
-            <li><span lang="nb">Juster runden videre på kartet hvis du vil innom et ekstra punkt</span><span lang="en">Adjust the loop further on the map if you want to add a stop</span></li>
-            <li><span lang="nb">Virker helt uten nett i nedlastede land</span><span lang="en">Works fully offline in downloaded countries</span></li>
-          </ul>
+        <div class="d-arrow" aria-hidden="true">
+          <b>↔</b>
+          <span lang="nb">lyd og stemme</span><span lang="en">audio &amp; voice</span>
+        </div>
+        <div class="d-node hub">
+          <strong><span lang="nb">Telefon i lommen</span><span lang="en">Phone in pocket</span></strong>
+          <span><span lang="nb">Kjører Curveon Companion. Mottar og sender meldinger, anrop og musikk.</span><span lang="en">Runs Curveon Companion. Handles messages, calls and music.</span></span>
+        </div>
+        <div class="d-arrow" aria-hidden="true">
+          <b>↔</b>
+          <span>Bluetooth</span>
+        </div>
+        <div class="d-node">
+          <strong><span lang="nb">Nettbrett på styret</span><span lang="en">Tablet on bars</span></strong>
+          <span><span lang="nb">Kjører Curveon. Viser kart, meldinger, anrop og musikkstyring.</span><span lang="en">Runs Curveon. Shows maps, messages, calls and media controls.</span></span>
         </div>
       </div>
 
-      <div id="planlegger" class="webplan reveal">
-        <div>
-          <span class="eyebrow"><span lang="nb">Nettplanlegger · curveon.no/plan</span><span lang="en">Web planner · curveon.no/plan</span></span>
-          <h3><span lang="nb">Turen begynner ved kjøkkenbordet</span><span lang="en">The trip starts at the kitchen table</span></h3>
-          <p>
-            <span lang="nb">Åpne curveon.no/plan på PC-en, skann QR-koden med Curveon én gang, og jobb med turene dine på samme kart og samme veier. Nye turer dukker opp rett på telefonen eller nettbrettet – uten konto.</span>
-            <span lang="en">Open curveon.no/plan on your computer, scan its QR code with Curveon once, and work on your trips on the same map and roads. New trips appear straight on your phone or tablet — with no account.</span>
-          </p>
-          <a class="btn primary" href="/plan/">
-            <span lang="nb">Åpne nettplanleggeren</span><span lang="en">Open the web planner</span>
-            <span aria-hidden="true">→</span>
-          </a>
-        </div>
-        <ol class="ledger" aria-label="Slik virker nettplanleggeren / How the web planner works">
-          <li><span lang="nb">Planlegg ruten i nettleseren på stor skjerm</span><span lang="en">Plan the route in your browser on a big screen</span></li>
-          <li><span lang="nb">Skann QR-koden med Curveon én gang</span><span lang="en">Scan the QR code with Curveon once</span></li>
-          <li><span lang="nb">Turen ligger klar under Planlagte på enheten din</span><span lang="en">The trip appears under Planned on your device</span></li>
-        </ol>
-      </div>
-    </div>
-  </section>
+      <p class="prose">
+        <span lang="nb">Når det kommer en melding på telefonen i lommen, dukker den opp på nettbrettet med stor <strong>Svar</strong>-knapp (og opplesing i hjelmen om du vil). Trykker du Svar, snakker du i intercomen og telefonen i lommen sender svaret uten at du trenger å ta den opp.</span>
+        <span lang="en">When a message arrives on the phone in your pocket, it appears on the tablet with a large <strong>Reply</strong> button (and read-aloud in your helmet if you like). Tap Reply, speak into your intercom, and the phone in your pocket sends it without you ever taking it out.</span>
+      </p>
 
-  <!-- 04 · Phone or tablet + Companion storyboard -->
-  <section id="oppsett" class="band stone">
-    <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <span class="sec-num">04 / <span lang="nb">Oppsett</span><span lang="en">Setup</span></span>
-          <h2><span lang="nb">Bare telefonen, eller et nettbrett på styret</span><span lang="en">Just your phone, or a tablet on the bars</span></h2>
-        </div>
-        <p class="sec-sub">
-          <span lang="nb">Start med telefonen du allerede har. Vil du ha større og lyssterkere skjerm, setter du et Android-nettbrett på styret og lar telefonen ligge tørt i lommen – den snakker med både hjelmintercomen og nettbrettet.</span>
-          <span lang="en">Start with the phone you already have. Want a bigger, brighter screen? Mount an Android tablet on the bars and keep your phone dry in your pocket — it talks to both your helmet intercom and the tablet.</span>
-        </p>
-      </div>
-
-      <!-- Cinematic interactive showcase: Nordic adventure photography + live signal topology & Curveon cockpit -->
-      <div class="story reveal" data-step="1" data-paused="false" id="companion-story">
-        <div class="story-split">
-          <!-- Left: 4 cohesive Nordic adventure motorcycle scenes -->
-          <div class="cinema">
-            <figure class="scene scene-1">
-              <img loading="lazy" src="img/story-1.webp" width="1280" height="720"
-                   data-alt-nb="Motorsyklist ved adventure-sykkel som legger mobilen i brystlommen på jakken"
-                   data-alt-en="Rider beside an adventure motorcycle tucking a smartphone into their jacket chest pocket"
-                   alt="Motorsyklist ved adventure-sykkel som legger mobilen i brystlommen på jakken">
-              <span class="pin warm" style="--x:60%; --y:56%"><span class="pin-dot"></span><span lang="nb">Mobil i lommen</span><span lang="en">Phone in pocket</span></span>
-              <span class="pin" style="--x:24%; --y:35%"><span class="pin-dot"></span><span lang="nb">Nettbrett</span><span lang="en">Tablet</span></span>
-            </figure>
-
-            <figure class="scene scene-2">
-              <img loading="lazy" src="img/story-2.webp" width="1280" height="720"
-                   data-alt-nb="Adventure-motorsykkel som kjører gjennom en sving langs en norsk fjord"
-                   data-alt-en="Adventure motorcycle leaning through a curve along a Norwegian fjord"
-                   alt="Adventure-motorsykkel som kjører gjennom en sving langs en norsk fjord">
-              <span class="pin warm" style="--x:28%; --y:24%"><span class="pin-dot"></span><span lang="nb">Intercom · musikk</span><span lang="en">Intercom · music</span></span>
-              <span class="pin" style="--x:75%; --y:31%"><span class="pin-dot"></span><span lang="nb">Kart på styret</span><span lang="en">Map on bars</span></span>
-            </figure>
-
-            <figure class="scene scene-3">
-              <img loading="lazy" src="img/story-3.webp" width="1280" height="720"
-                   data-alt-nb="Cockpit-utsikt over styret og nettbrettet med kart og melding på en våt fjordvei"
-                   data-alt-en="Cockpit view over the handlebars and rugged tablet showing map and incoming message on a fjord road"
-                   alt="Cockpit-utsikt over styret og nettbrettet med kart og melding på en våt fjordvei">
-              <span class="pin" style="--x:50%; --y:30%"><span class="pin-dot"></span><span lang="nb">Melding via Bluetooth</span><span lang="en">Message via Bluetooth</span></span>
-              <span class="pin warm" style="--x:26%; --y:64%"><span class="pin-dot"></span><span lang="nb">Hanskevennlig</span><span lang="en">Glove-friendly</span></span>
-            </figure>
-
-            <figure class="scene scene-4">
-              <img loading="lazy" src="img/story-4.webp" width="1280" height="720"
-                   data-alt-nb="Nærbilde av fører i adventure-hjelm med intercom og lukket brystlomme langs fjorden"
-                   data-alt-en="Close-up of rider in peaked adventure helmet with intercom and zipped chest pocket along the fjord"
-                   alt="Nærbilde av fører i adventure-hjelm med intercom og lukket brystlomme langs fjorden">
-              <span class="pin warm" style="--x:79%; --y:44%"><span class="pin-dot"></span><span lang="nb">Hjelm-intercom · stemme</span><span lang="en">Helmet intercom · voice</span></span>
-              <span class="pin green" style="--x:59%; --y:74%"><span class="pin-dot"></span><span lang="nb">Mobil i lommen · sender</span><span lang="en">Pocket phone · sends</span></span>
-            </figure>
-
-            <div class="cinema-scrim" aria-hidden="true"></div>
-            <div class="cinema-meta">
-              <span class="cinema-tag cinema-tag-1"><span lang="nb">01 / 04 · Før avgang</span><span lang="en">01 / 04 · Before setting off</span></span>
-              <span class="cinema-tag cinema-tag-2"><span lang="nb">02 / 04 · På veien</span><span lang="en">02 / 04 · On the road</span></span>
-              <span class="cinema-tag cinema-tag-3"><span lang="nb">03 / 04 · Innkommende melding</span><span lang="en">03 / 04 · Incoming message</span></span>
-              <span class="cinema-tag cinema-tag-4"><span lang="nb">04 / 04 · Stemmesvar</span><span lang="en">04 / 04 · Voice reply</span></span>
-              <span class="cinema-loc">Vestlandet · Android</span>
-            </div>
-          </div>
-
-          <!-- Right: Live 3-node signal topology + live Curveon cockpit -->
-          <div class="cockpit-panel">
-            <div class="signal-hub">
-              <div class="signal-nodes">
-                <div class="sig-node node-intercom">
-                  <div class="sig-ico">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14a8 8 0 0 1 16 0v3a2 2 0 0 1-2 2h-1.5v-5H20M4 14h3.5v5H6a2 2 0 0 1-2-2z"/></svg>
-                  </div>
-                  <strong>Intercom</strong>
-                  <span><span lang="nb">I hjelmen</span><span lang="en">In helmet</span></span>
-                </div>
-
-                <div class="sig-link link-ic" aria-hidden="true"><span class="sig-pulse"></span></div>
-
-                <div class="sig-node node-phone">
-                  <div class="sig-ico">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18h2"/></svg>
-                  </div>
-                  <strong><span lang="nb">Mobil</span><span lang="en">Phone</span></strong>
-                  <span><span lang="nb">I lommen</span><span lang="en">In pocket</span></span>
-                </div>
-
-                <div class="sig-link link-tab" aria-hidden="true"><span class="sig-pulse"></span></div>
-
-                <div class="sig-node node-tablet">
-                  <div class="sig-ico">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.2"/><path d="M8 12h8"/></svg>
-                  </div>
-                  <strong><span lang="nb">Nettbrett</span><span lang="en">Tablet</span></strong>
-                  <span><span lang="nb">På styret</span><span lang="en">On bars</span></span>
-                </div>
-              </div>
-
-              <div class="signal-caption">
-                <span class="sig-cap sig-cap-1"><span lang="nb">Mobilen i lommen er koblet til både intercom og nettbrett</span><span lang="en">Your pocket phone links to both intercom and tablet</span></span>
-                <span class="sig-cap sig-cap-2"><span lang="nb">Musikk strømmes fra mobilen til intercomen · kart på nettbrettet</span><span lang="en">Music streams from phone to intercom · map on the tablet</span></span>
-                <span class="sig-cap sig-cap-3"><span lang="nb">Melding ankommer mobilen → speiles over Bluetooth til nettbrettet</span><span lang="en">Message hits your phone → mirrored over Bluetooth to the tablet</span></span>
-                <span class="sig-cap sig-cap-4"><span lang="nb">Stemme fra intercom → mobilen sender svaret → oppdaterer nettbrettet</span><span lang="en">Voice from intercom → phone sends the reply → tablet confirms</span></span>
-              </div>
-            </div>
-
-            <!-- Real Curveon Screens (authentic screenshots + exact Curveon Compose cards) -->
-            <div class="app-stage" aria-live="polite">
-              <!-- Step 1: Real Curveon Companion app on the phone -->
-              <div class="app-view app-view-1">
-                <div class="app-view-label">
-                  <span>Curveon Companion</span>
-                  <b><span lang="nb">På mobilen i lommen</span><span lang="en">On your pocket phone</span></b>
-                </div>
-                <div class="real-shot companion-shot">
-                  <img loading="lazy" src="img/companion.webp" width="540" height="699"
-                       data-alt-nb="Curveon Companion kjører på telefonen i lommen"
-                       data-alt-en="Curveon Companion running on the phone in your pocket"
-                       alt="Curveon Companion kjører på telefonen i lommen">
-                </div>
-              </div>
-
-              <!-- Step 2: Real Curveon full-screen day navigation on the tablet -->
-              <div class="app-view app-view-2">
-                <div class="app-view-label">
-                  <span>Curveon</span>
-                  <b><span lang="nb">På nettbrettet</span><span lang="en">On the tablet</span></b>
-                </div>
-                <div class="real-shot tablet-shot">
-                  <img loading="lazy" src="img/full-map-day.webp" width="1280" height="720"
-                       data-alt-nb="Curveon i dagfarger på nettbrettet under kjøring med musikkspiller"
-                       data-alt-en="Curveon in day colours on the tablet while riding with music player"
-                       alt="Curveon i dagfarger på nettbrettet under kjøring med musikkspiller">
-                </div>
-              </div>
-
-              <!-- Step 3: Exact Curveon NotificationCard + MiniMediaCard -->
-              <div class="app-view app-view-3">
-                <div class="app-view-label">
-                  <span>Curveon · <span lang="nb">Varselkort</span><span lang="en">Message card</span></span>
-                  <b><span lang="nb">Speilet fra mobilen</span><span lang="en">Mirrored from phone</span></b>
-                </div>
-                <div class="cv-card amber">
-                  <div class="cv-notif-head">
-                    <div class="cv-avatar">KN</div>
-                    <div class="cv-sender-col">
-                      <div class="cv-sender">Kari Nordmann</div>
-                      <div class="cv-meta">WhatsApp · <span lang="nb">nå</span><span lang="en">now</span></div>
-                    </div>
-                    <div class="cv-read-btn" aria-hidden="true" title="Les opp / Read aloud">
-                      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
-                    </div>
-                    <div class="cv-count">1/2 ›</div>
-                  </div>
-                  <div class="cv-msg-body">
-                    <span lang="nb">Er på Dombås om 20 min, møtes på Statoil? ☕</span>
-                    <span lang="en">At Dombås in 20 min, meet at Statoil? ☕</span>
-                  </div>
-                  <div class="cv-actions">
-                    <span class="cv-pill cyan">
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.91-3c-.49 0-.9.36-.98.85C16.52 14.2 14.47 16 12 16s-4.52-1.8-4.93-4.15c-.08-.49-.49-.85-.98-.85-.61 0-1.09.54-1 1.14.49 3 2.89 5.35 5.91 5.78V20c0 .55.45 1 1 1s1-.45 1-1v-2.08c3.02-.43 5.42-2.78 5.91-5.78.1-.6-.39-1.14-1-1.14z"/></svg>
-                      <span lang="nb">Svar</span><span lang="en">Reply</span>
-                    </span>
-                    <span class="cv-pill muted">
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
-                      <span lang="nb">Lukk</span><span lang="en">Dismiss</span>
-                    </span>
-                  </div>
-                </div>
-                <div class="cv-mini-media">
-                  <img loading="lazy" src="img/album-demo.webp" width="96" height="96" alt="">
-                  <div class="cv-mini-meta">
-                    <strong>Riders on the Storm</strong>
-                    <span>The Doors</span>
-                  </div>
-                  <div class="cv-media-play" aria-hidden="true">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
-                  </div>
-                  <div class="cv-media-next" aria-hidden="true">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Step 4: Exact Curveon VoiceReplyCard (Listening -> Result -> Sent) + MiniMediaCard -->
-              <div class="app-view app-view-4">
-                <div class="app-view-label">
-                  <span>Curveon · <span lang="nb">Stemmesvar</span><span lang="en">Voice reply</span></span>
-                  <b><span lang="nb">Sendes fra mobilen</span><span lang="en">Sent from phone</span></b>
-                </div>
-                <div class="cv-card cyan">
-                  <div class="cv-voice-title">
-                    <span lang="nb">Svar til Kari Nordmann</span>
-                    <span lang="en">Reply to Kari Nordmann</span>
-                  </div>
-                  <div class="cv-voice-stage">
-                    <!-- Phase 1: VoiceState.LISTENING -->
-                    <div class="cv-vstate cv-vstate-listen">
-                      <div class="cv-vcenter">
-                        <div class="cv-mic-circle" aria-hidden="true">
-                          <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.91-3c-.49 0-.9.36-.98.85C16.52 14.2 14.47 16 12 16s-4.52-1.8-4.93-4.15c-.08-.49-.49-.85-.98-.85-.61 0-1.09.54-1 1.14.49 3 2.89 5.35 5.91 5.78V20c0 .55.45 1 1 1s1-.45 1-1v-2.08c3.02-.43 5.42-2.78 5.91-5.78.1-.6-.39-1.14-1-1.14z"/></svg>
-                        </div>
-                        <span class="cv-speak-lbl"><span lang="nb">Snakk nå…</span><span lang="en">Speak now…</span></span>
-                      </div>
-                      <div class="cv-actions">
-                        <span class="cv-pill muted">
-                          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
-                          <span lang="nb">Avbryt</span><span lang="en">Cancel</span>
-                        </span>
-                      </div>
-                    </div>
-
-                    <!-- Phase 2: VoiceState.RESULT -->
-                    <div class="cv-vstate cv-vstate-result">
-                      <div class="cv-vcenter">
-                        <div class="cv-result-text"><span lang="nb">«Kommer straks!»</span><span lang="en">“On my way!”</span></div>
-                      </div>
-                      <div class="cv-actions">
-                        <span class="cv-pill green">
-                          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
-                          <span>Send</span>
-                        </span>
-                        <span class="cv-round" aria-hidden="true">
-                          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.65 6.35A7.958 7.958 0 0 0 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0 1 12 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>
-                        </span>
-                        <span class="cv-round" aria-hidden="true">
-                          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
-                        </span>
-                      </div>
-                    </div>
-
-                    <!-- Phase 3: VoiceState.SENT -->
-                    <div class="cv-vstate cv-vstate-sent">
-                      <div class="cv-vcenter">
-                        <div class="cv-sent-row">
-                          <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
-                          <span><span lang="nb">Sendt</span><span lang="en">Sent</span></span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div class="cv-mini-media">
-                  <img loading="lazy" src="img/album-demo.webp" width="96" height="96" alt="">
-                  <div class="cv-mini-meta">
-                    <strong>Riders on the Storm</strong>
-                    <span>The Doors</span>
-                  </div>
-                  <div class="cv-media-play" aria-hidden="true">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
-                  </div>
-                  <div class="cv-media-next" aria-hidden="true">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="story-bar" role="tablist" aria-label="Slik henger telefon, intercom og nettbrett sammen / How phone, intercom and tablet work together">
-          <button type="button" class="story-step" data-story-step="1" aria-current="step">
-            <span class="story-step-num">01</span>
-            <span class="story-step-title"><span lang="nb">Mobilen i lommen</span><span lang="en">Phone in pocket</span></span>
-            <span class="story-step-desc"><span lang="nb">Koblet til både hjelmintercom og nettbrett via Bluetooth.</span><span lang="en">Linked to both helmet intercom and tablet over Bluetooth.</span></span>
-          </button>
-          <button type="button" class="story-step" data-story-step="2">
-            <span class="story-step-num">02</span>
-            <span class="story-step-title"><span lang="nb">Kjør med nettbrettet</span><span lang="en">Ride on the tablet</span></span>
-            <span class="story-step-desc"><span lang="nb">Stor, lyssterk kartskjerm på styret. Musikk rett i hjelmen.</span><span lang="en">Big, bright map on the bars. Music straight to your helmet.</span></span>
-          </button>
-          <button type="button" class="story-step" data-story-step="3">
-            <span class="story-step-num">03</span>
-            <span class="story-step-title"><span lang="nb">Melding dukker opp</span><span lang="en">Message appears</span></span>
-            <span class="story-step-desc"><span lang="nb">Kommer på mobilen i lommen – vises på nettbrettet med stor Svar-knapp.</span><span lang="en">Arrives on the pocket phone — shown on the tablet with a big Reply button.</span></span>
-          </button>
-          <button type="button" class="story-step" data-story-step="4">
-            <span class="story-step-num">04</span>
-            <span class="story-step-title"><span lang="nb">Svar med stemmen</span><span lang="en">Reply by voice</span></span>
-            <span class="story-step-desc"><span lang="nb">Snakk i intercomen. Mobilen sender svaret uten at du tar den opp.</span><span lang="en">Speak into the intercom. Your phone sends the reply untouched.</span></span>
-          </button>
-          <button type="button" class="story-toggle" id="story-toggle" aria-pressed="false">
-            <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2.5" width="3.5" height="11" rx="1"/><rect x="9.5" y="2.5" width="3.5" height="11" rx="1"/></svg>
-            <span class="lbl-pause"><span lang="nb">Pause</span><span lang="en">Pause</span></span>
-            <span class="lbl-play" hidden><span lang="nb">Spill</span><span lang="en">Play</span></span>
-          </button>
-        </div>
-      </div>
-
-      <div class="setups reveal">
+      <div class="setups">
         <div class="setup">
-          <figure class="shot">
-            <div class="bezel phone">
-              <img loading="lazy" src="img/phone-full-map.webp" width="540" height="1200"
-                   data-alt-nb="Curveon på en telefon under navigasjon"
-                   data-alt-en="Curveon on a phone while navigating"
-                   alt="Curveon på en telefon under navigasjon">
-            </div>
-          </figure>
+          <div class="phone-wrap">
+            <img loading="lazy" src="img/phone-full-map.webp" width="540" height="1200"
+                 data-alt-nb="Curveon på en telefon under navigasjon"
+                 data-alt-en="Curveon on a phone while navigating"
+                 alt="Curveon på en telefon under navigasjon">
+          </div>
           <div>
-            <span class="tag"><span lang="nb">Én enhet</span><span lang="en">Single device</span></span>
             <h3><span lang="nb">Bare telefonen</span><span lang="en">Just your phone</span></h3>
-            <p><span lang="nb">Installer Curveon på telefonen du kjører med, så er du i gang. Meldinger, samtaler og musikk kommer direkte fra telefonen selv.</span><span lang="en">Install Curveon on the phone you ride with and you're ready. Messages, calls and music come straight from the phone itself.</span></p>
+            <p><span lang="nb">Installer Curveon på telefonen du kjører med. Meldinger, anrop og musikk hentes direkte fra telefonen selv (Innstillinger → Telefon → Denne enheten).</span><span lang="en">Install Curveon on the phone you ride with. Messages, calls and music come straight from the phone itself (Settings → Phone → This device).</span></p>
           </div>
         </div>
 
         <div class="setup">
-          <figure class="shot">
-            <div class="bezel phone">
-              <div class="phone-screen">
-                <img loading="lazy" src="img/companion.webp" width="540" height="699"
-                     data-alt-nb="Curveon Companion på telefonen"
-                     data-alt-en="Curveon Companion on the phone"
-                     alt="Curveon Companion på telefonen">
-              </div>
-            </div>
-          </figure>
+          <div class="phone-wrap">
+            <img loading="lazy" src="img/companion.webp" width="540" height="699"
+                 data-alt-nb="Curveon Companion på telefonen"
+                 data-alt-en="Curveon Companion on the phone"
+                 alt="Curveon Companion på telefonen">
+          </div>
           <div>
-            <span class="tag"><span lang="nb">To enheter</span><span lang="en">Two devices</span></span>
             <h3><span lang="nb">Nettbrett + Companion</span><span lang="en">Tablet + Companion</span></h3>
-            <p><span lang="nb">Curveon Companion på telefonen sender musikk, meldinger og samtaler over Bluetooth til nettbrettet, og lar deg svare med stemmen i headsettet.</span><span lang="en">Curveon Companion on your phone sends music, messages and calls over Bluetooth to the tablet, and lets you reply by voice in your headset.</span></p>
+            <p><span lang="nb">Sett et nettbrett på styret og la telefonen ligge i lommen. Curveon Companion er en liten bakgrunnstjeneste på telefonen som holder nettbrettet oppdatert over Bluetooth.</span><span lang="en">Mount a tablet on the bars and keep your phone in your pocket. Curveon Companion runs quietly on the phone and keeps the tablet updated over Bluetooth.</span></p>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 05 · Feature index -->
-  <section id="funksjoner" class="band">
+  <!-- Planning, GPX & Web planner -->
+  <section id="planlegging" class="sec">
     <div class="wrap">
-      <div class="sec-head">
+      <h2><span lang="nb">Planlegging, rundtur og GPX</span><span lang="en">Planning, roundtrips and GPX</span></h2>
+      <ul class="facts-inline">
+        <li><span lang="nb"><strong>Endre ruten på kartet:</strong> dra linjen over på veien du vil kjøre, flytt et stopp eller legg til punkter. Ruten beregnes på nytt underveis.</span><span lang="en"><strong>Edit on the map:</strong> drag the route onto a road you prefer, move a stop or add points. Curveon reroutes as you drag.</span></li>
+        <li><span lang="nb"><strong>Rundtur:</strong> tegn et område med fingeren, så finner Curveon en runde tilbake til start uten å kjøre samme vei to ganger.</span><span lang="en"><strong>Roundtrip:</strong> circle an area with your finger and Curveon builds a loop back to the start without repeating roads.</span></li>
+        <li><span lang="nb"><strong>GPX og lagrede turer:</strong> importer GPX-spor i grupper, kjør dem fremover eller baklengs, og lagre egne turer i mapper.</span><span lang="en"><strong>GPX and saved trips:</strong> import GPX tracks in groups, ride them forward or in reverse, and keep planned trips in folders.</span></li>
+        <li><span lang="nb"><strong>Værvarsel langs ruten:</strong> henter varsel fra Meteorologisk institutt når du har nett (kan slås av i innstillingene).</span><span lang="en"><strong>Weather along the route:</strong> fetches forecasts from MET Norway when online (can be turned off in settings).</span></li>
+      </ul>
+
+      <div class="two-shots">
+        <figure class="shot">
+          <img loading="lazy" src="img/edit-on-map.webp" width="1280" height="720"
+               data-alt-nb="En rute som justeres ved å dra den på kartet"
+               data-alt-en="Adjusting a route by dragging it on the map"
+               alt="En rute som justeres ved å dra den på kartet">
+          <figcaption><span lang="nb">Justere rute ved å dra linjen rett på kartet.</span><span lang="en">Adjusting a route by dragging it directly on the map.</span></figcaption>
+        </figure>
+        <figure class="shot">
+          <img loading="lazy" src="img/roundtrip.webp" width="1280" height="720"
+               data-alt-nb="Rundtur beregnet ut fra et område tegnet på kartet"
+               data-alt-en="Roundtrip built from a circled area on the map"
+               alt="Rundtur beregnet ut fra et område tegnet på kartet">
+          <figcaption><span lang="nb">Rundtur tegnet med fingeren, med tre forslag å velge mellom.</span><span lang="en">Roundtrip circled by hand, with three options to choose from.</span></figcaption>
+        </figure>
+      </div>
+
+      <div id="planlegger" class="box">
         <div>
-          <span class="sec-num">05 / <span lang="nb">Detaljer</span><span lang="en">Details</span></span>
-          <h2><span lang="nb">Små ting man merker på langtur</span><span lang="en">The details you notice on a ride</span></h2>
-        </div>
-        <p class="sec-sub">
-          <span lang="nb">Resten av det som hører hjemme på styret – uten unødvendige menyer eller støy.</span>
-          <span lang="en">Everything else that belongs on the handlebars — without extra menus or noise.</span>
-        </p>
-      </div>
-
-      <div class="index-grid reveal">
-        <div class="index-item">
-          <h3>
-            <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3 20c0-3.5 3-6 6-6s6 2.5 6 6M15.5 14.2c3 0 5.5 2 5.5 5"/></svg>
-            <span lang="nb">Kjør sammen</span><span lang="en">Ride together</span>
-          </h3>
-          <p><span lang="nb">Se venner og gruppen live på kartet, og del ruter. Alt er ende-til-ende-kryptert og posisjoner lagres aldri.</span><span lang="en">See friends and your group live on the map and share routes. End-to-end encrypted, and positions are never stored.</span></p>
-        </div>
-
-        <div class="index-item">
-          <h3>
-            <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
-            <span lang="nb">Samtaler uten å fomle</span><span lang="en">Calls without fumbling</span>
-          </h3>
-          <p><span lang="nb">Et stort kort med Svar og Avvis når det ringer. Etterpå krymper det til et lite ikon du kan flytte unna.</span><span lang="en">A large Answer / Decline card whenever someone calls, shrinking to a small movable icon once answered.</span></p>
-        </div>
-
-        <div class="index-item">
-          <h3>
-            <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M6 15l3-6 4 4 5-8"/></svg>
-            <span lang="nb">Automatisk turlogg</span><span lang="en">Automatic ride log</span>
-          </h3>
-          <p><span lang="nb">Avstand, tid, fart og høydemeter lagres automatisk. Kjør turene igjen senere eller eksporter som GPX.</span><span lang="en">Distance, time, speed and elevation gain recorded automatically. Ride any trip again or export as GPX.</span></p>
-        </div>
-
-        <div class="index-item">
-          <h3>
-            <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h14M15 9h2a2 2 0 0 1 2 2v5a1.5 1.5 0 0 0 3 0V8l-3-3M8 7h4"/></svg>
-            <span lang="nb">Bensin langs ruten</span><span lang="en">Fuel along the route</span>
-          </h3>
-          <p><span lang="nb">Viser neste bensinstasjon langs ruten og sier fra før lange strekninger uten drivstoff.</span><span lang="en">Shows the next fuel station along your route and warns before long stretches without fuel.</span></p>
-        </div>
-
-        <div class="index-item">
-          <h3>
-            <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="12" rx="3"/><circle cx="9" cy="12" r="1.5"/><path d="M15 9.5v5M12.5 12h5"/></svg>
-            <span lang="nb">Styreknapper</span><span lang="en">Handlebar remote</span>
-          </h3>
-          <p><span lang="nb">Koble til DMD, Thork, Carpe Iter, BarButtons eller lignende over Bluetooth: zoom, naviger i menyer og svar på anrop med hansker på.</span><span lang="en">Pair a DMD, Thork, Carpe Iter, BarButtons or similar over Bluetooth to pan, zoom, browse menus and answer calls with gloves on.</span></p>
-        </div>
-
-        <div class="index-item">
-          <h3>
-            <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
-            <span lang="nb">Toner eller stemme</span><span lang="en">Tones or voice</span>
-          </h3>
-          <p><span lang="nb">Diskrete lydsignaler eller oppleste svinganvisninger rett i hjelmen. Musikken dempes bare et øyeblikk.</span><span lang="en">Subtle tones or spoken turn guidance straight into your helmet, dipping your music only briefly.</span></p>
-        </div>
-
-        <div class="index-item">
-          <h3>
-            <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M12 12l5-5M16 3h5v5"/></svg>
-            <span lang="nb">Motordata</span><span lang="en">Engine data</span>
-          </h3>
-          <p><span lang="nb">Turtall, kjølevannstemperatur og batterispenning via en enkel OBD2 Bluetooth-adapter (valgfritt).</span><span lang="en">RPM, coolant temperature and battery voltage via an optional ELM327 OBD2 Bluetooth adapter.</span></p>
-        </div>
-
-        <div class="index-item">
-          <h3>
-            <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.6-6-11a6 6 0 0 1 12 0c0 5.4-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg>
-            <span lang="nb">Steder på kartet</span><span lang="en">Places on the map</span>
-          </h3>
-          <p><span lang="nb">La bensin, utsiktspunkter, fjelloverganger, camping, kafeer, ferger eller verksteder vises fast på kartet.</span><span lang="en">Keep fuel, viewpoints, mountain passes, camping, cafés, ferries or workshops visible on the map.</span></p>
-        </div>
-
-        <div class="index-item">
-          <h3>
-            <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
-            <span lang="nb">Veiinformasjon</span><span lang="en">Road details</span>
-          </h3>
-          <p><span lang="nb">Hold inne på hvilken som helst vei i kartet for å se fartsgrense, veinummer, veitype og dekke.</span><span lang="en">Press and hold any road on the map to see its speed limit, road number, type and surface.</span></p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 06 · Download -->
-  <section id="last-ned" class="band">
-    <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <span class="sec-num">06 / <span lang="nb">Installasjon</span><span lang="en">Download</span></span>
-          <h2><span lang="nb">Kom i gang</span><span lang="en">Get started</span></h2>
-        </div>
-        <p class="sec-sub">
-          <span lang="nb">Foreløpig installerer du Curveon direkte fra GitHub. Google Play kommer, og frem til da varsler appen selv når det finnes en ny versjon.</span>
-          <span lang="en">For now you install Curveon straight from GitHub. Google Play is coming; until then the app notifies you whenever a new version is out.</span>
-        </p>
-      </div>
-
-      <ol class="steps reveal">
-        <li>
-          <strong><span lang="nb">Last ned</span><span lang="en">Download</span></strong>
-          <span lang="nb">Åpne nedlastingssiden på telefonen eller nettbrettet, og trykk på Curveon-filen (.apk) under «Assets».</span>
-          <span lang="en">Open the release page on your phone or tablet and tap the Curveon file (.apk) under “Assets”.</span>
-        </li>
-        <li>
-          <strong><span lang="nb">Installer</span><span lang="en">Install</span></strong>
-          <span lang="nb">Android spør om nettleseren får installere apper. Tillat det én gang, og trykk Installer.</span>
-          <span lang="en">Android asks whether your browser may install apps. Allow it once, then tap Install.</span>
-        </li>
-        <li>
-          <strong><span lang="nb">Hent kart</span><span lang="en">Get maps</span></strong>
-          <span lang="nb">I Curveon: Innstillinger → Kart og data → Last ned land, mens du er på wifi.</span>
-          <span lang="en">In Curveon: Settings → Maps &amp; data → Download countries, while on Wi-Fi.</span>
-        </li>
-        <li>
-          <strong><span lang="nb">Kjør</span><span lang="en">Ride</span></strong>
-          <span lang="nb">Trykk på motorsykkelknappen og søk opp hvor du skal.</span>
-          <span lang="en">Tap the motorcycle button and search for where you're going.</span>
-        </li>
-      </ol>
-
-      <div class="download-bar reveal">
-        <div class="cta">
-          <a class="btn accent" href="https://github.com/atlehavik/curveon/releases/latest">
-            <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
-            <span lang="nb">Last ned siste versjon</span><span lang="en">Download the latest version</span>
-          </a>
-          <a class="btn outline" href="https://github.com/atlehavik/curveon/releases">
-            <span lang="nb">Endringslogg</span><span lang="en">Release notes</span>
-          </a>
-        </div>
-        <p class="download-note">
-          <span lang="nb">Skal du bruke nettbrett på styret, laster du også ned <strong>Curveon Companion (.apk)</strong> fra samme side på telefonen.</span>
-          <span lang="en">Using a tablet on the bars? Also download <strong>Curveon Companion (.apk)</strong> from the same page on your phone.</span>
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- 07 · FAQ -->
-  <section id="sporsmal" class="band">
-    <div class="wrap">
-      <div class="faq-layout">
-        <div class="faq-intro">
-          <span class="sec-num">07 / <span lang="nb">Spørsmål</span><span lang="en">FAQ</span></span>
-          <h2><span lang="nb">Ofte stilte spørsmål</span><span lang="en">Frequently asked questions</span></h2>
+          <h3><span lang="nb">Planlegger i nettleseren (curveon.no/plan)</span><span lang="en">Browser planner (curveon.no/plan)</span></h3>
           <p>
-            <span lang="nb">Finner du en feil eller savner noe, kan du sende melding rett fra appen under Innstillinger → Hjelp.</span>
-            <span lang="en">Found a bug or missing something? You can send feedback straight from the app under Settings → Help.</span>
+            <span lang="nb">Vil du planlegge på stor skjerm, bruker nettplanleggeren samme kart og ruting som appen. Skann QR-koden fra Curveon én gang for å synkronisere planlagte turer kryptert – uten konto.</span>
+            <span lang="en">If you prefer planning on a desktop screen, the web planner uses the same map and routing as the app. Scan its QR code from Curveon once to sync planned trips encrypted — with no account.</span>
           </p>
         </div>
+        <a class="btn outline" href="/plan/"><span lang="nb">Åpne planleggeren</span><span lang="en">Open planner</span> →</a>
+      </div>
+    </div>
+  </section>
 
-        <div class="faq-list">
-          <details>
-            <summary><span lang="nb">Virker Curveon på iPhone?</span><span lang="en">Does Curveon work on an iPhone?</span></summary>
-            <p><span lang="nb">Nei, appen finnes bare for Android (versjon 10 eller nyere). Planleggeren på curveon.no/plan virker i alle nettlesere.</span><span lang="en">No, the app is Android only (version 10 or newer). The planner at curveon.no/plan works in any browser.</span></p>
-          </details>
-          <details>
-            <summary><span lang="nb">Trenger jeg mobildekning når jeg kjører?</span><span lang="en">Do I need a mobile signal while riding?</span></summary>
-            <p><span lang="nb">Nei. Når du har lastet ned landene du kjører i, virker kart, ruting og søk uten nett. Med nett kan Curveon også vise kart for steder du ikke har lastet ned.</span><span lang="en">No. Once you have downloaded the countries you ride in, maps, routing and search work offline. Online, Curveon can also show the map for places you haven't downloaded.</span></p>
-          </details>
-          <details>
-            <summary><span lang="nb">Hvorfor ligger ikke Curveon på Google Play?</span><span lang="en">Why isn't Curveon on Google Play?</span></summary>
-            <p><span lang="nb">Det kommer. Til da installerer du fra GitHub, og Curveon sier selv fra når det finnes en ny versjon og installerer den for deg.</span><span lang="en">It's coming. Until then you install from GitHub, and Curveon tells you when a new version is out and installs it for you.</span></p>
-          </details>
-          <details>
-            <summary><span lang="nb">Hva skjer med posisjonen min?</span><span lang="en">What happens to my location?</span></summary>
-            <p><span lang="nb">Den blir på enheten din. Kjører du i gruppe, deles den bare med gruppen, ende-til-ende-kryptert, og den lagres aldri på serveren. Ingen konto, ingen reklame og ingen analyse. Les mer i <a href="privacy.html">personvernerklæringen</a>.</span><span lang="en">It stays on your device. In a group ride it is only shared with the group, end-to-end encrypted, and never stored on the server. No account, no ads and no analytics. More in the <a href="privacy.html">privacy policy</a>.</span></p>
-          </details>
-          <details>
-            <summary><span lang="nb">Hvordan melder jeg en feil eller kommer med et forslag?</span><span lang="en">How do I report a bug or suggest something?</span></summary>
-            <p><span lang="nb">I appen: Innstillinger → Hjelp. Skriv noen ord, legg ved bilder om du vil, og trykk Send. Du trenger ingen GitHub-konto.</span><span lang="en">In the app: Settings → Help. Write a few words, add pictures if you like, and tap Send. No GitHub account needed.</span></p>
-          </details>
-        </div>
+  <!-- Other features (plain factual list) -->
+  <section id="funksjoner" class="sec">
+    <div class="wrap">
+      <h2><span lang="nb">Øvrige funksjoner</span><span lang="en">Other features</span></h2>
+      <ul class="detail-list">
+        <li>
+          <strong><span lang="nb">Kjøregrupper og venner</span><span lang="en">Riding groups and friends</span></strong>
+          <span><span lang="nb">Valgfri live-deling av posisjon og ruter med venner eller gruppe. Ende-til-ende-kryptert via vår egen reléserver.</span><span lang="en">Optional live location and route sharing with friends or a group. End-to-end encrypted through our relay server.</span></span>
+        </li>
+        <li>
+          <strong><span lang="nb">Innkommende samtaler</span><span lang="en">Incoming calls</span></strong>
+          <span><span lang="nb">Stort kort med Svar og Avvis når det ringer. Når du svarer, krymper det til et lite ikon du kan flytte unna.</span><span lang="en">Large Answer / Decline card when someone calls, shrinking to a small movable icon once answered.</span></span>
+        </li>
+        <li>
+          <strong><span lang="nb">Automatisk turlogg</span><span lang="en">Automatic ride log</span></strong>
+          <span><span lang="nb">Lagrer avstand, tid, fart og høydemeter lokalt på enheten. Turene kan kjøres på nytt eller eksporteres som GPX.</span><span lang="en">Records distance, time, speed and elevation gain locally on your device. Ride again or export as GPX.</span></span>
+        </li>
+        <li>
+          <strong><span lang="nb">Drivstoff langs ruten</span><span lang="en">Fuel along the route</span></strong>
+          <span><span lang="nb">Viser neste bensinstasjon langs ruten og varsler før lengre strekninger uten drivstoff.</span><span lang="en">Shows the next fuel station along your route and warns before long stretches without fuel.</span></span>
+        </li>
+        <li>
+          <strong><span lang="nb">Motordata via OBD2 (valgfritt)</span><span lang="en">Engine data via OBD2 (optional)</span></strong>
+          <span><span lang="nb">Viser turtall, kjølevannstemperatur og batterispenning med en vanlig ELM327 Bluetooth-adapter.</span><span lang="en">Shows RPM, coolant temperature and battery voltage using an ELM327 Bluetooth adapter.</span></span>
+        </li>
+        <li>
+          <strong><span lang="nb">Steder og veiinformasjon</span><span lang="en">Places and road info</span></strong>
+          <span><span lang="nb">Vis bensin, utsiktspunkter, fjelloverganger, camping, kafeer, ferger eller verksteder på kartet. Hold inne på en vei for fartsgrense, veinummer og dekke.</span><span lang="en">Show fuel, viewpoints, mountain passes, camping, cafés, ferries or workshops on the map. Long-press any road for speed limit, number and surface.</span></span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Download -->
+  <section id="last-ned" class="sec">
+    <div class="wrap">
+      <h2><span lang="nb">Last ned og installer</span><span lang="en">Download and install</span></h2>
+      <p class="prose">
+        <span lang="nb">Foreløpig installeres Curveon direkte fra GitHub. Google Play kommer.</span>
+        <span lang="en">For now, Curveon is installed directly from GitHub. Google Play is coming.</span>
+      </p>
+      <ol class="install-steps">
+        <li><span lang="nb"><strong>Last ned:</strong> Åpne <a href="https://github.com/atlehavik/curveon/releases/latest">siste utgivelse på GitHub</a> på telefonen eller nettbrettet, og trykk på <code>Curveon-….apk</code> under <em>Assets</em>. Skal du bruke nettbrett på styret, laster du også ned <code>Curveon-Companion-….apk</code> på telefonen.</span><span lang="en"><strong>Download:</strong> Open the <a href="https://github.com/atlehavik/curveon/releases/latest">latest release on GitHub</a> on your phone or tablet and tap <code>Curveon-….apk</code> under <em>Assets</em>. If using a tablet on the bars, also download <code>Curveon-Companion-….apk</code> on your phone.</span></li>
+        <li><span lang="nb"><strong>Installer:</strong> Åpne filen. Android spør om nettleseren får installere apper – tillat det én gang, og trykk Installer.</span><span lang="en"><strong>Install:</strong> Open the downloaded file. Android will ask whether your browser may install apps — allow it once, then tap Install.</span></li>
+        <li><span lang="nb"><strong>Last ned kart:</strong> I Curveon går du til <em>Innstillinger → Kart og data → Last ned land</em> mens du er på wifi.</span><span lang="en"><strong>Download maps:</strong> In Curveon, open <em>Settings → Maps &amp; data → Download countries</em> while on Wi-Fi.</span></li>
+        <li><span lang="nb"><strong>Kjør:</strong> Trykk på motorsykkelknappen og søk opp hvor du skal.</span><span lang="en"><strong>Ride:</strong> Tap the motorcycle button and search for where you are going.</span></li>
+      </ol>
+      <div class="actions">
+        <a class="btn primary" href="https://github.com/atlehavik/curveon/releases/latest"><span lang="nb">Last ned siste versjon fra GitHub</span><span lang="en">Download latest release from GitHub</span></a>
+        <a class="text-link" href="https://github.com/atlehavik/curveon/releases"><span lang="nb">Endringslogg</span><span lang="en">Release notes</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="sporsmal" class="sec">
+    <div class="wrap">
+      <h2><span lang="nb">Spørsmål og svar</span><span lang="en">Questions</span></h2>
+      <div class="faq-list">
+        <details>
+          <summary><span lang="nb">Virker Curveon på iPhone?</span><span lang="en">Does Curveon work on iPhone?</span></summary>
+          <p><span lang="nb">Nei, appen finnes bare for Android (versjon 10 eller nyere). Nettplanleggeren på curveon.no/plan virker i alle nettlesere.</span><span lang="en">No, the app is Android only (version 10 or newer). The web planner at curveon.no/plan works in any browser.</span></p>
+        </details>
+        <details>
+          <summary><span lang="nb">Trenger jeg mobildekning når jeg kjører?</span><span lang="en">Do I need a mobile signal while riding?</span></summary>
+          <p><span lang="nb">Nei. Når du har lastet ned landene du kjører i, virker kart, ruting og stedssøk uten nett. Med nett kan Curveon også vise kart for områder du ikke har lastet ned, samt værvarsel.</span><span lang="en">No. Once you have downloaded the countries you ride in, maps, routing and search work offline. Online, Curveon can also display maps for areas you have not downloaded, as well as weather forecasts.</span></p>
+        </details>
+        <details>
+          <summary><span lang="nb">Hvorfor ligger ikke Curveon på Google Play ennå?</span><span lang="en">Why isn't Curveon on Google Play yet?</span></summary>
+          <p><span lang="nb">Publisering på Google Play er under arbeid. Frem til da laster du ned installasjonsfilen (.apk) direkte fra GitHub.</span><span lang="en">Google Play publishing is in progress. Until then you can download the installer (.apk) straight from GitHub.</span></p>
+        </details>
+        <details>
+          <summary><span lang="nb">Hva skjer med posisjonen og dataene mine?</span><span lang="en">What happens to my location and data?</span></summary>
+          <p><span lang="nb">Alt blir på enheten din. Kjører du i gruppe eller deler med venner, krypteres posisjon og ruter ende-til-ende før sending. Ingen konto, ingen reklame og ingen analyse. Les hele <a href="privacy.html">personvernerklæringen</a>.</span><span lang="en">Everything stays on your device. If you ride in a group or share with friends, positions and routes are end-to-end encrypted before leaving your device. No account, no ads and no analytics. Read the full <a href="privacy.html">privacy policy</a>.</span></p>
+        </details>
+        <details>
+          <summary><span lang="nb">Hvordan melder jeg en feil eller kommer med et forslag?</span><span lang="en">How do I report a bug or suggest something?</span></summary>
+          <p><span lang="nb">I appen: Innstillinger → Hjelp. Skriv noen ord, legg ved bilder om du vil, og trykk Send – du trenger ingen GitHub-konto. Du kan også sende e-post til <a href="mailto:mail@curveon.no">mail@curveon.no</a>.</span><span lang="en">In the app: Settings → Help. Write a few words, attach screenshots if useful, and tap Send — no GitHub account required. You can also email <a href="mailto:mail@curveon.no">mail@curveon.no</a>.</span></p>
+        </details>
       </div>
     </div>
   </section>
@@ -832,32 +321,32 @@
 <footer>
   <div class="wrap">
     <div class="foot-brand">
-      <a class="logo" href="#"><img src="icon-192.png" alt="" width="28" height="28" loading="lazy">Curveon</a>
-      <p><span lang="nb">Motorsykkelnavigasjon for svingete veier – uten konto, reklame eller sporing.</span><span lang="en">Motorcycle navigation for curvy roads — no account, no ads, no tracking.</span></p>
+      <a class="logo" href="#"><img src="icon-192.png" alt="" width="24" height="24" loading="lazy">Curveon</a>
+      <p><span lang="nb">Motorsykkelnavigasjon for Android. Laget i Norge.</span><span lang="en">Motorcycle navigation for Android. Made in Norway.</span></p>
     </div>
     <nav class="foot-links" aria-label="Bunntekst / Footer">
       <div>
         <h4>Curveon</h4>
         <a href="https://github.com/atlehavik/curveon/releases/latest"><span lang="nb">Last ned</span><span lang="en">Download</span></a>
-        <a href="/plan/"><span lang="nb">Planlegg på nett</span><span lang="en">Plan on the web</span></a>
-        <a href="https://github.com/atlehavik/curveon/releases"><span lang="nb">Hva er nytt</span><span lang="en">What's new</span></a>
+        <a href="/plan/"><span lang="nb">Nettplanlegger</span><span lang="en">Web planner</span></a>
+        <a href="https://github.com/atlehavik/curveon/releases"><span lang="nb">Endringslogg</span><span lang="en">Release notes</span></a>
       </div>
       <div>
         <h4><span lang="nb">Om</span><span lang="en">About</span></h4>
         <a href="privacy.html"><span lang="nb">Personvern</span><span lang="en">Privacy</span></a>
         <a href="https://github.com/atlehavik/curveon"><span lang="nb">Kildekode</span><span lang="en">Source code</span></a>
         <a href="https://github.com/atlehavik/curveon/blob/main/LICENSE"><span lang="nb">Lisens (MIT)</span><span lang="en">Licence (MIT)</span></a>
+        <a href="mailto:mail@curveon.no">mail@curveon.no</a>
       </div>
     </nav>
-    <p class="credits"><span lang="nb">Kartdata © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>-bidragsytere. Ruting med BRouter.</span><span lang="en">Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors. Routing by BRouter.</span></p>
+    <p class="credits"><span lang="nb">Kartdata © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>-bidragsytere. Ruting med BRouter. Værvarsel fra Meteorologisk institutt.</span><span lang="en">Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors. Routing by BRouter. Weather data from MET Norway.</span></p>
   </div>
 </footer>
 
 <script>
-  // Both languages are in the page; show the reader's own (Norwegian by default) and let them switch.
   var titles = {
-    nb: "Curveon – motorsykkelnavigasjon for svingete veier",
-    en: "Curveon — motorcycle navigation for curvy roads"
+    nb: "Curveon – motorsykkelnavigasjon for Android",
+    en: "Curveon — motorcycle navigation for Android"
   };
   function show(l) {
     document.documentElement.lang = l;
@@ -873,93 +362,6 @@
   var saved = null; try { saved = localStorage.getItem("lang"); } catch (e) {}
   var nav = (navigator.language || "nb").toLowerCase();
   show(saved || (nav.indexOf("nb") === 0 || nav.indexOf("no") === 0 || nav.indexOf("nn") === 0 ? "nb" : "en"));
-
-  // Gentle fade-in as sections enter the viewport (skipped when reduced motion is preferred).
-  var reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if ("IntersectionObserver" in window && !reduced) {
-    document.documentElement.classList.add("anim");
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) {
-        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
-      });
-    }, { rootMargin: "0px 0px -6% 0px" });
-    document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
-  }
-
-  // Interactive 4-step Companion storyboard (auto-advances while visible, clickable & pausable).
-  (function () {
-    var story = document.getElementById("companion-story");
-    if (!story) return;
-    var btns = Array.prototype.slice.call(story.querySelectorAll("[data-story-step]"));
-    var toggle = document.getElementById("story-toggle");
-    var pauseIcon = '<rect x="3" y="2.5" width="3.5" height="11" rx="1"/><rect x="9.5" y="2.5" width="3.5" height="11" rx="1"/>';
-    var playIcon = '<path d="M4 2.5 L13.5 8 L4 13.5 Z"/>';
-    var step = 1;
-    var userPaused = reduced;
-    var inView = false;
-    var timer = null;
-
-    function syncPlayState() {
-      var paused = userPaused || !inView;
-      story.setAttribute("data-paused", paused ? "true" : "false");
-      if (toggle) {
-        toggle.setAttribute("aria-pressed", userPaused ? "true" : "false");
-        toggle.querySelector("svg").innerHTML = userPaused ? playIcon : pauseIcon;
-        toggle.querySelector(".lbl-pause").hidden = userPaused;
-        toggle.querySelector(".lbl-play").hidden = !userPaused;
-      }
-      clearInterval(timer);
-      timer = null;
-      if (!paused) {
-        timer = setInterval(function () { setStep(step >= 4 ? 1 : step + 1); }, 5400);
-      }
-    }
-
-    function setStep(n) {
-      step = n;
-      story.setAttribute("data-step", String(n));
-      btns.forEach(function (b) {
-        var active = Number(b.dataset.storyStep) === n;
-        if (active) {
-          b.setAttribute("aria-current", "step");
-          // Restart step progress animation cleanly
-          b.classList.remove("re");
-          void b.offsetWidth;
-          b.classList.add("re");
-        } else {
-          b.removeAttribute("aria-current");
-        }
-      });
-    }
-
-    btns.forEach(function (b) {
-      b.addEventListener("click", function () {
-        setStep(Number(b.dataset.storyStep));
-        if (!userPaused) syncPlayState();
-      });
-    });
-
-    if (toggle) {
-      toggle.addEventListener("click", function () {
-        userPaused = !userPaused;
-        syncPlayState();
-      });
-    }
-
-    if ("IntersectionObserver" in window) {
-      var sio = new IntersectionObserver(function (es) {
-        es.forEach(function (e) {
-          inView = e.isIntersecting;
-          syncPlayState();
-        });
-      }, { threshold: 0.25 });
-      sio.observe(story);
-    } else {
-      inView = true;
-      syncPlayState();
-    }
-    setStep(reduced ? 3 : 1);
-  })();
 </script>
 </body>
 </html>
